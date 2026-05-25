@@ -156,10 +156,11 @@ export const mockProjects: Project[] = [
     id: "7",
     name: "Jim",
     logo: `${imageSource}/jim-icon.webp`,
+    appleLink: "https://apps.apple.com/us/app/jim-workout-logger/id6766997118",
     link: "",
     commentLink: commentFormUrl,
     description:
-      "A lightweight fitness tracking application where you can create templates, log your workouts and see trends over time as well as keep track of weights used on various lifts. Includes a set timer that can be run from the lock screen so you can focus on your workout. Available on iOS and Android.",
+      "A lightweight fitness tracking application where you can create templates to keep track of weights used for different exercises, log your workouts and see trends over time for volume lifted, session length, and training load. Includes a set timer that can be run from the lock screen and dynamic island. Available on iOS and Android.",
     images: [
       `${imageSource}/jim-1.webp`,
       `${imageSource}/jim-2.webp`,

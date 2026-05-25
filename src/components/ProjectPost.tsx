@@ -4,7 +4,6 @@ import {
   ExternalLink,
   Github,
   Globe,
-  Apple,
   Play,
   ChevronLeft,
   ChevronRight,
@@ -18,6 +17,22 @@ import {
   Check,
   type LucideIcon,
 } from "lucide-react";
+
+function BootstrapAppleIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={props.width ?? 16}
+      height={props.height ?? 16}
+      fill="currentColor"
+      viewBox="0 0 16 16"
+      aria-hidden={props['aria-hidden'] ?? true}
+      className={props.className}
+    >
+      <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282" />
+    </svg>
+  );
+}
 
 interface ProjectPostProps {
   project: Project;
@@ -91,7 +106,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
           key: "apple",
           label: "App Store",
           href: project.appleLink,
-          icon: Apple,
+          icon: BootstrapAppleIcon,
           headerText: "App Store",
         }
       : null,
@@ -104,7 +119,9 @@ export default function ProjectPost({ project }: ProjectPostProps) {
           headerText: "Android",
         }
       : null,
-  ].filter((projectLink): projectLink is ProjectLinkItem => Boolean(projectLink));
+  ].filter((projectLink): projectLink is ProjectLinkItem =>
+    Boolean(projectLink),
+  );
   const shareLinks = project.repoLink?.trim()
     ? [
         ...projectLinks,
@@ -188,13 +205,27 @@ export default function ProjectPost({ project }: ProjectPostProps) {
       ? renderVideo(src, label, layerClassName, decorative)
       : renderImage(src, label, layerClassName, decorative);
 
-  const renderCarouselMedia = (src: string, index: number, transitionClass = "") => {
+  const renderCarouselMedia = (
+    src: string,
+    index: number,
+    transitionClass = "",
+  ) => {
     const label = `${project.name} media ${index + 1}`;
 
     return (
       <>
-        {renderMediaLayer(src, label, getBackdropLayerClasses(transitionClass), true)}
-        {renderMediaLayer(src, label, getImageLayerClasses(transitionClass), false)}
+        {renderMediaLayer(
+          src,
+          label,
+          getBackdropLayerClasses(transitionClass),
+          true,
+        )}
+        {renderMediaLayer(
+          src,
+          label,
+          getImageLayerClasses(transitionClass),
+          false,
+        )}
       </>
     );
   };
@@ -416,7 +447,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
       {/* Image Carousel */}
       {project.images.length > 0 && (
         <div
-          className="relative bg-black group overflow-hidden h-[500px] flex items-center justify-center cursor-zoom-in"
+          className="relative bg-black group overflow-hidden h-[700px] flex items-center justify-center cursor-zoom-in"
           onClick={() => setShowImageModal(true)}
         >
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60" />
@@ -521,17 +552,17 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                 </a>
               );
             })}
-          {project.repoLink && (
-            <a
-              href={project.repoLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm font-semibold"
-            >
-              <Github className="w-4 h-4" />
-              Repository
-            </a>
-          )}
+            {project.repoLink && (
+              <a
+                href={project.repoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 min-w-[140px] flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-sm font-semibold"
+              >
+                <Github className="w-4 h-4" />
+                Repository
+              </a>
+            )}
           </div>
         )}
 
@@ -585,29 +616,31 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                     const Icon = shareLink.icon;
 
                     return (
-                    <div className="flex items-center gap-2">
-                      <a
-                        key={shareLink.key}
-                        href={shareLink.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 flex items-center gap-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                      >
-                        <Icon className="w-4 h-4" />
-                        <span>{shareLink.label}</span>
-                      </a>
-                      <button
-                        onClick={() => copyToClipboard(shareLink.href, shareLink.key)}
-                        className="p-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
-                        aria-label={`Copy ${shareLink.label.toLowerCase()} link`}
-                      >
-                        {copiedShare === shareLink.key ? (
-                          <Check className="w-4 h-4 text-green-500" />
-                        ) : (
-                          <Copy className="w-4 h-4" />
-                        )}
-                      </button>
-                    </div>
+                      <div className="flex items-center gap-2">
+                        <a
+                          key={shareLink.key}
+                          href={shareLink.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 flex items-center gap-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                        >
+                          <Icon className="w-4 h-4" />
+                          <span>{shareLink.label}</span>
+                        </a>
+                        <button
+                          onClick={() =>
+                            copyToClipboard(shareLink.href, shareLink.key)
+                          }
+                          className="p-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"
+                          aria-label={`Copy ${shareLink.label.toLowerCase()} link`}
+                        >
+                          {copiedShare === shareLink.key ? (
+                            <Check className="w-4 h-4 text-green-500" />
+                          ) : (
+                            <Copy className="w-4 h-4" />
+                          )}
+                        </button>
+                      </div>
                     );
                   })}
                 </div>

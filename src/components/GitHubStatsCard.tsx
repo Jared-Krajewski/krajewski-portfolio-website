@@ -44,7 +44,8 @@ export default function GitHubStatsCard({
               {stats.repositories}
             </span>
           </div>
-          <div className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded hover:bg-gray-100 dark:hover:bg-gray-750 transition-colors">
+          {/* TODO: fix commit stats */}
+          {/* <div className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded hover:bg-gray-100 dark:hover:bg-gray-750 transition-colors">
             <div className="flex items-center gap-2">
               <GitCommit className="w-4 h-4 text-linkedin-blue" />
               <span className="text-[12px] text-gray-600 dark:text-gray-400">
@@ -54,7 +55,7 @@ export default function GitHubStatsCard({
             <span className="text-sm font-bold text-gray-900 dark:text-white">
               {stats.commits}
             </span>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
