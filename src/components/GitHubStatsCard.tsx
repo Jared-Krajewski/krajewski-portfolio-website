@@ -1,4 +1,4 @@
-import { GitCommit, FolderGit2, Github } from "lucide-react";
+import { FolderGit2, Github } from "lucide-react";
 import type { GitHubStats } from "../types";
 
 interface GitHubStatsCardProps {
