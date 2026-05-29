@@ -172,6 +172,29 @@ export const mockProjects: Project[] = [
     repoLink: "https://github.com/Jared-Krajewski/jim",
     postedDate: "2026-5-14",
   },
+  {
+    id: "8",
+    name: "is a train blocking 12th",
+    logo: `${imageSource}/isatrainblocking12th-icon.webp`,
+    link: "https://isatrainblocking12th.com/",
+    commentLink: commentFormUrl,
+    description:
+      "Using city traffic cameras, local traffic data and image analysis, is a train blocking 12th provides near real time updates and alerts if a train is blocking 12th and Division in Portland, OR. It also provides live traffic from ODOT data, Waze, and includes detour routes.",
+    images: [`${imageSource}/isatrainblocking12th-1.webp`],
+    technologies: [
+      "React",
+      "groq ai",
+      "python",
+      "supabase",
+      "Docker",
+      "tripcheck",
+      "ODOT",
+      "Waze",
+      "GitHub Actions",
+    ],
+    // repoLink: "https://github.com/Jared-Krajewski/jim", TODO:ADD REPO WHEN PUBLIC
+    postedDate: "2026-5-29",
+  },
 ];
 
 const sortProjectsByNewest = (left: Project, right: Project) =>
