@@ -69,18 +69,15 @@ export default function Resume() {
               SUMMARY
             </h2>
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-sm">
-              Software engineer with 4+ years of experience owning production
-              systems across embedded firmware, frontend and backend services,
-              and edge-based infrastructure after formerly working as a
-              paramedic. Led development of an end-to-end IoT platform deployed
-              in real-world pilots, with primary ownership of CI/CD pipelines,
-              Dockerized services, and Linux-based deployment environments.
-              Primary expertise in TypeScript and JavaScript, with production
-              experience using Go, Python, and C++ for backend services,
-              automation, and embedded firmware. Experienced in customer
-              communication, building device-to-edge data pipelines, real-time
-              sensor services, and developer tooling that enables reliable
-              iteration and deployment.
+              Software engineer specializing in IoT, edge systems, and
+              infrastructure-backed applications. Production experience spans
+              embedded firmware, backend services, Linux infrastructure, and
+              full-stack web/mobile development. Backed by a decade in EMS and
+              medical device field service, with experience troubleshooting
+              complex systems and supporting customer-facing deployments.
+              Experienced taking products from prototype to production and
+              shipping mobile, web, and IoT applications used in real-world
+              environments.
             </p>
           </section>
 
@@ -92,27 +89,27 @@ export default function Resume() {
             <div className="space-y-1.5 text-gray-700 dark:text-gray-300 text-sm">
               <div>
                 <span className="font-semibold">Languages:</span> TypeScript,
-                JavaScript, Go, Python, C++ , Shell
+                JavaScript, Go, Python, C++, Shell
               </div>
               <div>
-                <span className="font-semibold">Systems & Infrastructure:</span>{" "}
-                Linux, Docker, Docker Compose, GitHub Actions, CI/CD, Make
+                <span className="font-semibold">Frontend & Mobile:</span> React,
+                React Native, Expo, Tailwind CSS, SVG, D3.js
               </div>
               <div>
-                <span className="font-semibold">Backend & APIs:</span> REST
-                APIs, WebSockets, OAuth, JWT, Node.js, Bun, Echo, Express
+                <span className="font-semibold">Backend & APIs:</span> Node.js,
+                Bun, Express, Echo, REST APIs, WebSockets, Supabase, OAuth/JWT
               </div>
               <div>
-                <span className="font-semibold">Frontend:</span> React, React
-                Native, Tailwind CSS, SVG, D3.js, HTML5/CSS3, Grafana
+                <span className="font-semibold">Infrastructure:</span> Linux,
+                Docker & Compose, GitHub Actions, CI/CD, Nginx, Make, Grafana
               </div>
               <div>
-                <span className="font-semibold">Data:</span> SQL, NoSQL,
-                InfluxDB, Redis
+                <span className="font-semibold">Data:</span> PostgreSQL,
+                InfluxDB, Redis, SQL, MariaDB, SQLite
               </div>
               <div>
-                <span className="font-semibold">IoT & Embedded:</span> EdgeX
-                Foundry, Arduino, ESP32, MQTT, Bluetooth, WiFi
+                <span className="font-semibold">IoT & Embedded:</span> Arduino,
+                ESP32, BLE, WiFi, MQTT
               </div>
             </div>
           </section>
@@ -142,33 +139,50 @@ export default function Resume() {
                 </div>
                 <ul className="list-disc list-inside space-y-0.5 text-gray-700 dark:text-gray-300 ml-4 text-sm">
                   <li>
-                    Led development with engineers and researchers at an
-                    early-stage AgTech startup to define technical direction and
-                    deliver a production-ready IoT platform.
+                    Led end-to-end development of a production IoT platform at
+                    an early-stage AgTech startup, taking the system from
+                    prototype to first customer pilot.
                   </li>
                   <li>
-                    Owned developer infrastructure and deployment workflows,
-                    designing Docker-based microservices, Makefile tooling, and
-                    CI/CD pipelines with image publishing and pull-based
-                    deployment to edge systems, reducing deployment time by
-                    ~60%.
+                    Owned platform infrastructure, building Dockerized
+                    development environments, CI/CD pipelines, automated health
+                    checks, and deployment workflows that reduced deployment
+                    times by ~60%.
                   </li>
                   <li>
-                    Developed resilient C++ firmware for Arduino and ESP32
-                    sensor platforms, implementing Bluetooth provisioning,
-                    MQTT-based device communication, and automated device
-                    discovery.
+                    Diagnosed and resolved complex production failures across
+                    embedded firmware, networking, and cloud infrastructure,
+                    including BLE/WiFi antenna-sharing contention on
+                    Arduino-based devices.
                   </li>
                   <li>
-                    Deployed the platform as an internal pilot and later
-                    delivered a customer-facing pilot supporting multiple sensor
-                    suites with heterogeneous sensor suites.
+                    Led deployment of customer-facing pilots supporting
+                    heterogeneous sensor systems, telemetry pipelines,
+                    operational dashboards, and frontend applications.
                   </li>
                   <li>
-                    Produced system diagrams and technical documentation
-                    enabling knowledge transfer and continued development.
+                    Conducted end-to-end and hardware-in-the-loop testing while
+                    participating in code reviews to improve platform
+                    reliability prior to customer deployments.
                   </li>
                 </ul>
+              </div>
+
+              {/* Career Transition */}
+              <div>
+                <div className="flex justify-between items-start mb-1">
+                  <div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                      Career Transition - Independent Study
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm italic">
+                      Software Engineering
+                    </p>
+                  </div>
+                  <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
+                    <p>March 2022 - November 2023</p>
+                  </div>
+                </div>
               </div>
 
               {/* Job 2 */}
@@ -183,28 +197,45 @@ export default function Resume() {
                     </p>
                   </div>
                   <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
-                    <p>August 2019 - March 2022</p>
+                    <p>August 2018 - March 2022</p>
                     <p>Hartford, CT</p>
                   </div>
                 </div>
                 <ul className="list-disc list-inside space-y-0.5 text-gray-700 dark:text-gray-300 ml-4 text-sm">
                   <li>
-                    Owned customer relationships across a regional healthcare
-                    territory, serving as the primary point of contact for
-                    service and technical needs.
+                    Primary technical contact for regional healthcare territory;
+                    installed, maintained, and calibrated complex medical
+                    sterilization equipment in OR/SPD environments.
                   </li>
                   <li>
-                    Proactively identified latent system vulnerabilities before
-                    customer detection, converting technical risks into
-                    qualified sales leads for equipment upgrades.
+                    Led high-pressure technical troubleshooting and consultative
+                    discussions with clinical and administrative stakeholders.
                   </li>
+                </ul>
+              </div>
+
+              {/* Job 3 */}
+              <div>
+                <div className="flex justify-between items-start mb-1">
+                  <div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                      Ambulance Service of Manchester
+                    </h3>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm italic">
+                      Paramedic | Jan 2015 – Oct 2018
+                      <br />
+                      Emergency Medical Technician | Aug 2013 – Jan 2015
+                    </p>
+                  </div>
+                  <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
+                    <p>August 2013 - October 2018</p>
+                    <p>Manchester, CT</p>
+                  </div>
+                </div>
+                <ul className="list-disc list-inside space-y-0.5 text-gray-700 dark:text-gray-300 ml-4 text-sm">
                   <li>
-                    Led discovery-driven conversations with clinical and
-                    administrative decision makers.
-                  </li>
-                  <li>
-                    Partnered with account managers to identify renewal,
-                    upgrade, and expansion opportunities.
+                    Delivered advanced prehospital care and clinical
+                    decision-making in time-critical, high-stress environments.
                   </li>
                 </ul>
               </div>
@@ -219,22 +250,23 @@ export default function Resume() {
             <div className="space-y-2">
               <div>
                 <p className="text-gray-700 dark:text-gray-300 text-sm">
-                  <span className="font-semibold">
-                    CodePDX - Civic Tech Volunteer:
-                  </span>{" "}
-                  Designed and developed a React-based organization website,
-                  improving onboarding and increasing contributor participation
-                  while collaborating on community-driven open-source projects.
+                  <span className="font-semibold">trailscale.io:</span>{" "}
+                  Cross-platform backpacking gear and trip planning application
+                  built with React Native and TypeScript. Published across iOS,
+                  Android, and web with offline-first data modeling, interactive
+                  gear analytics, and shareable user profiles.
                 </p>
               </div>
               <div>
                 <p className="text-gray-700 dark:text-gray-300 text-sm">
-                  <span className="font-semibold">trailscale:</span>{" "}
-                  Cross-platform backpacking inventory and weight management
-                  tool built with TypeScript and React Native. Designed
-                  drill-down data visualizations, offline-friendly data
-                  modeling, and authenticated user profiles with shareable
-                  configurations.
+                  <span className="font-semibold">
+                    isatrainblocking12th.com:
+                  </span>{" "}
+                  Built a real-time transit monitor utilizing CV (SSIM, edge
+                  detection) and AI vision models to detect rail obstructions
+                  from live municipal feeds. Implemented image hashing, caching,
+                  and state hysteresis to optimize API usage and eliminate
+                  status flapping.
                 </p>
               </div>
             </div>
@@ -244,7 +276,7 @@ export default function Resume() {
 
       <div className="mt-6 flex items-center justify-center gap-4 text-sm text-gray-600 dark:text-gray-400">
         <FileText className="w-5 h-5" />
-        <span>Last updated: March 2026</span>
+        <span>Last updated: June 2026</span>
       </div>
     </div>
   );
