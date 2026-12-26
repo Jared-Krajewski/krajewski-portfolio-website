@@ -48,26 +48,30 @@ Thank you for playing Planet Game!`,
     product: "jim",
     displayName: "Jim",
     content: `Jim Privacy Policy
-Effective Date: February 4, 2026
+Effective Date: December 26, 2026
 
 Thank you for using Jim! This privacy policy explains how we handle your information when you use our app.
 
 Information We Collect
-We do not collect, store, or process any personal information or user data. Jim is designed to be used offline and does not require an internet connection.
+We do not collect any personal information or user data. Jim works offline, needs no account, and sends nothing to us.
 
 • No Account Data: No user accounts, emails, or personal identifiers are collected.
-• No Usage Data: We do not track scores, progress, or any usage statistics.
-• No Device Data: We do not access device information, location, or any hardware details.
+• No Usage Data: We do not receive your workouts, progress, or any usage statistics.
+• No Device Data: We do not access your location or collect device information.
 • No Advertising: Jim does not display ads or use any advertising networks.
+
+Where Your Data Is Stored
+Your workouts, templates, and exercises are stored on your device.
+
+Newer versions of Jim for iPhone can also save backups to your own iCloud Drive, so you can restore your data if you delete the app or change phones. Jim tells you about this before the first backup, and you can turn it off at any time in Settings. Backups are stored in your iCloud account under Apple's terms and privacy policy. We cannot see or access them. To delete them, remove the files from the "jim" folder in iCloud Drive.
+
+Jim also lets you export your data to a file. Where that file goes is up to you.
 
 How We Use Information
 Since we don't collect any information, we don't use it for any purposes.
 
 Data Sharing
 We do not share any data with third parties because we don't collect any data.
-
-Data Security
-All app data is stored locally on your device. We don't have access to or control over your local data.
 
 Children's Privacy
 Jim is suitable for all ages and does not collect any information from children.
