@@ -1,9 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import type { Project } from "../types";
+import { timeSince } from "../utils/dates";
+import { projectPath } from "../utils/projects";
 import {
   ExternalLink,
   Github,
   Globe,
+  Link as LinkIcon,
   Play,
   ChevronLeft,
   ChevronRight,
@@ -39,7 +42,7 @@ interface ProjectPostProps {
 }
 
 type ProjectLinkKey = "website" | "apple" | "android";
-type ShareLinkKey = ProjectLinkKey | "repo";
+type ShareLinkKey = ProjectLinkKey | "repo" | "post";
 
 interface ProjectLinkItem {
   key: ProjectLinkKey;
@@ -49,7 +52,7 @@ interface ProjectLinkItem {
   headerText: string;
 }
 
-const isVideoMedia = (src: string) => /\.webm($|\?)/i.test(src);
+const isVideoMedia = (src: string) => /\.(webm|mp4)($|\?)/i.test(src);
 
 const formatUrlForDisplay = (url: string) =>
   url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -89,8 +92,11 @@ export default function ProjectPost({ project }: ProjectPostProps) {
       return false;
     }
   });
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const [isNearby, setIsNearby] = useState(false);
   const shareMenuRef = useRef<HTMLDivElement>(null);
   const sendMenuRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const projectLinks: ProjectLinkItem[] = [
     project.link?.trim()
       ? {
@@ -122,18 +128,26 @@ export default function ProjectPost({ project }: ProjectPostProps) {
   ].filter((projectLink): projectLink is ProjectLinkItem =>
     Boolean(projectLink),
   );
-  const shareLinks = project.repoLink?.trim()
-    ? [
-        ...projectLinks,
-        {
-          key: "repo" as const,
-          label: "Repository",
-          href: project.repoLink,
-          icon: Github,
-          headerText: "Repository",
-        },
-      ]
-    : projectLinks;
+  const postLink = `${window.location.origin}${projectPath(project)}`;
+  const shareLinks: {
+    key: ShareLinkKey;
+    label: string;
+    href: string;
+    icon: LucideIcon;
+  }[] = [
+    { key: "post", label: "Link to this post", href: postLink, icon: LinkIcon },
+    ...projectLinks,
+    ...(project.repoLink?.trim()
+      ? [
+          {
+            key: "repo" as const,
+            label: "Repository",
+            href: project.repoLink,
+            icon: Github,
+          },
+        ]
+      : []),
+  ];
   const emailShareHref = `mailto:?subject=${encodeURIComponent(
     `Check out ${project.name}`,
   )}&body=${encodeURIComponent(
@@ -142,6 +156,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
       "",
       project.description,
       "",
+      `Post: ${postLink}`,
       ...projectLinks.map(({ label, href }) => `${label}: ${href}`),
       ...(project.repoLink ? [`Repository: ${project.repoLink}`] : []),
     ].join("\n"),
@@ -309,27 +324,40 @@ export default function ProjectPost({ project }: ProjectPostProps) {
     }, 300);
   };
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffTime = Math.abs(now.getTime() - date.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 1) return "1d";
-    if (diffDays < 7) return `${diffDays}d`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w`;
-    return `${Math.floor(diffDays / 30)}mo`;
-  };
-
   const getImageLayerClasses = (transitionClass = "") =>
     `absolute inset-0 w-full h-full object-contain ${transitionClass}`.trim();
+
+  // Swipe left or right to change images on a touch screen.
+  const handleTouchEnd = (endX: number) => {
+    const startX = touchStartX.current;
+    touchStartX.current = null;
+    if (startX === null || project.images.length < 2) return;
+    const distance = endX - startX;
+    if (distance < -40) nextImage();
+    if (distance > 40) prevImage();
+  };
 
   const getBackdropLayerClasses = (transitionClass = "") =>
     `absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-40 ${transitionClass}`.trim();
 
+  // Only download a post's images and videos once it's about to scroll into view.
+  useEffect(() => {
+    if (!mediaRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setIsNearby(true);
+        observer.disconnect();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    observer.observe(mediaRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   // Prefetch the next carousel image to reduce flicker during transitions.
   useEffect(() => {
-    if (!project.images || project.images.length === 0) return;
+    if (!isNearby || !project.images || project.images.length === 0) return;
     const nextIdx = (currentImageIndex + 1) % project.images.length;
     const nextMedia = project.images[nextIdx];
     if (isVideoMedia(nextMedia)) return;
@@ -340,7 +368,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
       // eslint-disable-next-line @typescript-eslint/no-unused-expressions
       img.src && (img.src = "");
     };
-  }, [currentImageIndex, project.images]);
+  }, [currentImageIndex, isNearby, project.images]);
 
   return (
     <article
@@ -406,7 +434,12 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                 </div>
               )}
               <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-                {formatDate(project.postedDate)} • 🌐
+                {timeSince(project.postedDate)} • 🌐
+                {project.status && (
+                  <span className="ml-1.5 inline-block rounded-full border border-gray-300 dark:border-gray-600 px-2 py-px text-[11px]">
+                    {project.status}
+                  </span>
+                )}
               </p>
             </div>
           </div>
@@ -447,12 +480,21 @@ export default function ProjectPost({ project }: ProjectPostProps) {
       {/* Image Carousel */}
       {project.images.length > 0 && (
         <div
-          className="relative bg-black group overflow-hidden h-[700px] flex items-center justify-center cursor-zoom-in"
+          className={`relative bg-black group overflow-hidden flex items-center justify-center cursor-zoom-in ${
+            project.tallMedia
+              ? "h-[700px]"
+              : "h-[340px] sm:h-[520px] lg:h-[700px]"
+          }`}
           onClick={() => setShowImageModal(true)}
+          onTouchStart={(e) => {
+            touchStartX.current =
+              e.touches.length === 1 ? e.touches[0].clientX : null;
+          }}
+          onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
         >
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/60" />
-          <div className="relative w-full h-full">
-            {!isTransitioning ? (
+          <div ref={mediaRef} className="relative w-full h-full">
+            {!isNearby ? null : !isTransitioning ? (
               renderCarouselMedia(currentMedia, currentImageIndex)
             ) : (
               <>
@@ -488,7 +530,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                   e.stopPropagation();
                   prevImage();
                 }}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white dark:hover:bg-gray-700 z-10"
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-2 rounded-full [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-white dark:hover:bg-gray-700 z-10"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5 text-gray-900 dark:text-white" />
@@ -498,7 +540,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                   e.stopPropagation();
                   nextImage();
                 }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-white dark:hover:bg-gray-700 z-10"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-2 rounded-full [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-white dark:hover:bg-gray-700 z-10"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5 text-gray-900 dark:text-white" />
@@ -571,7 +613,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
           <button
             onClick={toggleLike}
             aria-pressed={liked}
-            className={`flex items-center gap-2 px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors ${
+            className={`flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 px-2 sm:px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors ${
               liked ? "text-linkedin-blue" : "text-gray-600 dark:text-gray-400"
             }`}
           >
@@ -584,13 +626,13 @@ export default function ProjectPost({ project }: ProjectPostProps) {
               href={project.commentLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
+              className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 px-2 sm:px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
               <span className="text-sm font-semibold">Comment</span>
             </a>
           ) : (
-            <button className="flex items-center gap-2 px-4 py-2 text-gray-400 rounded transition-colors cursor-not-allowed">
+            <button className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 px-2 sm:px-4 py-2 text-gray-400 rounded transition-colors cursor-not-allowed">
               <MessageCircle className="w-5 h-5" />
               <span className="text-sm font-semibold">Comment</span>
             </button>
@@ -603,22 +645,24 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                 setShowShareMenu(!showShareMenu);
                 setShowSendMenu(false);
               }}
-              className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
+              className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 px-2 sm:px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
             >
               <Share2 className="w-5 h-5" />
               <span className="text-sm font-semibold">Share</span>
             </button>
 
             {showShareMenu && (
-              <div className="absolute bottom-full right-0 mb-2 w-64 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
+              <div className="absolute bottom-full -right-12 sm:right-0 mb-2 w-64 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-10">
                 <div className="p-2">
                   {shareLinks.map((shareLink) => {
                     const Icon = shareLink.icon;
 
                     return (
-                      <div className="flex items-center gap-2">
+                      <div
+                        key={shareLink.key}
+                        className="flex items-center gap-2"
+                      >
                         <a
-                          key={shareLink.key}
                           href={shareLink.href}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -655,7 +699,7 @@ export default function ProjectPost({ project }: ProjectPostProps) {
                 setShowSendMenu(!showSendMenu);
                 setShowShareMenu(false);
               }}
-              className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
+              className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-2 px-2 sm:px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
             >
               <Send className="w-5 h-5" />
               <span className="text-sm font-semibold">Send</span>

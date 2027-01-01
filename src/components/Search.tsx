@@ -7,6 +7,7 @@ import {
   type BlogPost,
 } from "../data/portfolioData";
 import { allTechnologies } from "../data/technologiesData";
+import { projectPath } from "../utils/projects";
 
 interface SearchResult {
   type: "project" | "blog" | "technology" | "page";
@@ -87,7 +88,7 @@ export default function Search() {
             type: "project",
             title: project.name,
             description: project.description.slice(0, 100) + "...",
-            url: "/projects",
+            url: projectPath(project),
           });
         }
       });
@@ -183,7 +184,7 @@ export default function Search() {
 
       {/* Dropdown Results */}
       {isOpen && results.length > 0 && (
-        <div className="absolute top-full mt-1 w-[400px] bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 max-h-[500px] overflow-y-auto z-50">
+        <div className="absolute top-full mt-1 w-[400px] max-w-[calc(100vw-4.5rem)] bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 max-h-[500px] overflow-y-auto z-50">
           <div className="p-2">
             <div className="text-xs text-gray-500 dark:text-gray-400 px-3 py-2 font-semibold">
               Search Results ({results.length})

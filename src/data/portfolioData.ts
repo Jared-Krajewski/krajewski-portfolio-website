@@ -91,9 +91,9 @@ export const mockProjects: Project[] = [
     commentLink:
       "https://docs.google.com/forms/d/e/1FAIpQLSfhBc4icYFQYkFbChSjTDUujQ-v5Hxl1wKXI4efGUM0EzeuCQ/viewform",
     description:
-      "Trailscale is a cross-platform tool for organizing and managing packing lists. Users can create a reusable gear list, multiple packs, categorize items, track total weight and volume, and set capacity limits for gear as well as visualize weights in drill down charts. The app supports sharing packs publicly via URL. trailscale offers responsive layouts for both mobile and desktop with drag and drop organization, and provides anintuitive interface for efficient packing and planning. Currently available on the web and on the App Store, with Android availble soon.",
+      "Trailscale is a cross-platform tool for organizing and managing packing lists. Users can create a reusable gear list, multiple packs, categorize items, track total weight and volume, and set capacity limits for gear as well as visualize weights in drill down charts. The app supports sharing packs publicly via URL. trailscale offers responsive layouts for both mobile and desktop with drag and drop organization, and provides an intuitive interface for efficient packing and planning. Currently available on the web and on the App Store, with Android available soon.",
     publicPackLink:
-      "https://pack-pal-gamma.vercel.app/pack/34f20d94-34a2-4775-8f9a-01b8f1e96125",
+      "https://trailscale.io/pack/34f20d94-34a2-4775-8f9a-01b8f1e96125",
     images: [
       `${imageSource}/trailscale-1.webp`,
       "https://pztjfyvixtxmr1d3.public.blob.vercel-storage.com/pack_pal_organize_feature.webm",
@@ -114,7 +114,6 @@ export const mockProjects: Project[] = [
       "Android",
       "Web",
     ],
-    repoLink: "https://github.com/Jared-Krajewski/Pack-Pal",
     postedDate: "2025-11-01",
   },
   {
@@ -126,10 +125,12 @@ export const mockProjects: Project[] = [
     androidLink: "https://jaredkrajewski.itch.io/planet-game",
     commentLink: commentFormUrl,
     description:
-      "Merge planets in this cosmic Suika style puzzler with power ups! 🪐 no ads, no paywalls, no web connection - just planets! Drop celestial bodies into your tank and watch gravity do the work. When identical planets touch, they fuse into a larger worlds. In this gravity well, space is your enemy. Use strategic Power-ups to turn things around. Need the next planet first? Swap your upcoming planets! Everything stuck in an awkward pile? Gently shake your phone to stir the tank!",
-    images: [`${imageSource}/planet-game-1.webp`],
+      "Merge planets in this cosmic Suika style puzzler with power ups! 🪐 no ads, no paywalls, no web connection - just planets! Drop celestial bodies into your tank and watch gravity do the work. When identical planets touch, they fuse into larger worlds. In this gravity well, space is your enemy. Use strategic Power-ups to turn things around. Need the next planet first? Swap your upcoming planets! Everything stuck in an awkward pile? Gently shake your phone to stir the tank! New in 1.2: Christmas and Sports modes, plus an asteroid for that one planet ruining everything.",
+    images: [
+      `${imageSource}/planet-game-2.webp`,
+      `${imageSource}/planet-game-1.webp`,
+    ],
     technologies: ["Unity", "iOS", "C Sharp", "Android", "Game Development"],
-    repoLink: "https://github.com/Jared-Krajewski",
     postedDate: "2026-02-06",
   },
   {
@@ -160,7 +161,7 @@ export const mockProjects: Project[] = [
     link: "",
     commentLink: commentFormUrl,
     description:
-      "A lightweight fitness tracking application where you can create templates to keep track of weights used for different exercises, log your workouts and see trends over time for volume lifted, session length, and training load. Includes a set timer that can be run from the lock screen and dynamic island. Available on iOS and Android.",
+      "A lightweight fitness tracking application where you can create templates to keep track of weights used for different exercises, log your workouts and see trends over time for volume lifted, session length, and training load. Includes a set timer that can be run from the lock screen and dynamic island. Available on iOS.",
     images: [
       `${imageSource}/jim-1.webp`,
       `${imageSource}/jim-2.webp`,
@@ -168,9 +169,10 @@ export const mockProjects: Project[] = [
       `${imageSource}/jim-4.webp`,
       `${imageSource}/jim-5.webp`,
     ],
+    tallMedia: true,
     technologies: ["React Native", "nativewind", "Expo"],
     repoLink: "https://github.com/Jared-Krajewski/jim",
-    postedDate: "2026-5-14",
+    postedDate: "2026-05-14",
   },
   {
     id: "8",
@@ -181,6 +183,7 @@ export const mockProjects: Project[] = [
     description:
       "Using city traffic cameras, local traffic data and image analysis, is a train blocking 12th provides near real time updates and alerts if a train is blocking 12th and Division in Portland, OR. It also provides live traffic from ODOT data, Waze, and includes detour routes.",
     images: [`${imageSource}/isatrainblocking12th-1.webp`],
+    tallMedia: true,
     technologies: [
       "React",
       "groq ai",
@@ -192,17 +195,130 @@ export const mockProjects: Project[] = [
       "Waze",
       "GitHub Actions",
     ],
-    // repoLink: "https://github.com/Jared-Krajewski/jim", TODO:ADD REPO WHEN PUBLIC
-    postedDate: "2026-5-29",
+    repoLink: "https://github.com/Jared-Krajewski/12thAndDivision",
+    postedDate: "2026-05-29",
+  },
+  {
+    id: "9",
+    name: "soundSync",
+    hidden: true,
+    logo: `${imageSource}/soundsync-icon.webp`,
+    commentLink: commentFormUrl,
+    status: "Runs locally",
+    description:
+      "Most year-in-music recaps assume you only use one music app. soundSync takes your data exports from Spotify, Apple Music, YouTube Music and just about anything else, works out which plays are really the same song, and turns the lot into one recap with shareable cards and a full dashboard. Everything is crunched in your browser, so nobody else has to know about that one song you played 201 times.",
+    images: [
+      `${imageSource}/soundsync-1.webp`,
+      `${imageSource}/soundsync-2.webp`,
+      `${imageSource}/soundsync-3.webp`,
+    ],
+    technologies: ["React", "TypeScript", "Vite", "Data Visualization"],
+    postedDate: "2026-12-06",
+  },
+  {
+    id: "10",
+    name: "Yearbook",
+    logo: `${imageSource}/yearbook-icon.webp`,
+    link: "https://yearbook-sandy.vercel.app/",
+    commentLink: commentFormUrl,
+    description:
+      "Your year, wrapped.. but from your camera roll. Drop in your photos and videos and Yearbook reads the dates and locations tucked inside them, then plays back a story: your biggest month, your busiest day, a map of everywhere you went, your farthest adventure, and a summary card to share. It can also export the whole thing as a video sized for Instagram. It all happens on your device and your photos are never uploaded.",
+    images: [
+      `${imageSource}/yearbook-1.webp`,
+      `${imageSource}/yearbook-2.webp`,
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "WebCodecs",
+      "Leaflet",
+      "Swift",
+      "Vercel",
+    ],
+    postedDate: "2026-12-12",
+  },
+  {
+    id: "11",
+    name: "Duet",
+    logo: `${imageSource}/duet-icon.webp`,
+    commentLink: commentFormUrl,
+    status: "Runs locally",
+    description:
+      "Multi-room audio for people who already own too many computers. Duet plays the same song on every Mac and phone in the house, in sync, over your home Wi-Fi. Open a page, tap Join, done. It can also share a live browser tab, so SoundCloud, Spotify or YouTube reaches every room at once. The hard part was time itself: every device keeps its clock lined up with the server and quietly corrects for drift.",
+    images: [`${imageSource}/duet-1.webp`],
+    technologies: ["Python", "JavaScript", "Web Audio API", "Swift"],
+    postedDate: "2026-12-14",
+  },
+  {
+    id: "12",
+    name: "MugShot",
+    logo: `${imageSource}/mugshot-icon.webp`,
+    commentLink: commentFormUrl,
+    status: "Runs locally",
+    description:
+      "Finally, a use for all those photos of your friends' mostly empty coffee cups. MugShot rebuilds one picture out of a pile of others: it fingerprints each photo by color, finds the best match for every cell, and keeps repeats from sitting next to each other.",
+    images: [
+      `${imageSource}/mugshot-1.webp`,
+      `${imageSource}/mugshot-2.webp`,
+    ],
+    technologies: [
+      "TypeScript",
+      "Bun",
+      "sharp",
+      "Image Processing",
+      "Photo Mosaic",
+    ],
+    postedDate: "2026-12-22",
+  },
+  {
+    id: "13",
+    name: "openPath",
+    logo: `${imageSource}/openpath-icon.webp`,
+    commentLink: commentFormUrl,
+    status: "Private beta",
+    description:
+      "Most maps tell you where the trail is. openPath tells you there's a tree on it. Drop a pin for washouts, blowdowns, water sources, campsites and more, and other hikers can vote on it, comment, or mark it resolved. It also shows current wildfires and the smoke forecast, plans routes with elevation, and saves whole areas for offline use, because trailheads are where cell service goes to die. Currently in private beta on TestFlight.",
+    images: [`${imageSource}/openpath-1.webp`],
+    technologies: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "MapLibre",
+      "Firebase",
+      "Supabase",
+    ],
+    postedDate: "2026-03-26",
+  },
+  {
+    id: "14",
+    name: "WatchFX",
+    logo: `${imageSource}/watchfx-icon.webp`,
+    commentLink: commentFormUrl,
+    status: "Private beta",
+    description:
+      "A light show for your wrist. WatchFX listens through your Apple Watch and turns whatever is playing into lasers, tunnels, ribbons and seven other looks that follow the actual music: deep bass bends the picture, fast rolls make it wiggle, and the big moves land on the beat. Your iPhone doubles as the remote. It was built with loud EDM shows in mind, and it knows the difference between a drop and that girl next to you screaming, so nothing moves until there's music. Currently in private beta on TestFlight.",
+    images: [
+      `${imageSource}/watchfx-1.mp4`,
+      `${imageSource}/watchfx-2.webp`,
+    ],
+    technologies: [
+      "Swift",
+      "SwiftUI",
+      "SpriteKit",
+      "watchOS",
+      "iOS",
+      "Audio Analysis",
+    ],
+    postedDate: "2026-12-30",
   },
 ];
 
 const sortProjectsByNewest = (left: Project, right: Project) =>
   new Date(right.postedDate).getTime() - new Date(left.postedDate).getTime();
 
-export const projectsByMostRecent = [...mockProjects].sort(
-  sortProjectsByNewest,
-);
+export const projectsByMostRecent = mockProjects
+  .filter((project) => !project.hidden)
+  .sort(sortProjectsByNewest);
 
 export const nextProjectTemplate: Project = {
   id: String(mockProjects.length + 1),

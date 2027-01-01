@@ -2,10 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Before the first paint, so the page doesn't flash the wrong theme.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        var dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/webp" href="/jk.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jared Krajewski</title>
+    <meta
+      name="description"
+      content="Former paramedic turned software engineer in Portland, Oregon. Apps, games, maps and IoT, from embedded firmware to production web apps."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jared Krajewski" />
+    <meta property="og:title" content="Jared Krajewski | Full Stack &amp; IoT Developer" />
+    <meta
+      property="og:description"
+      content="Former paramedic turned software engineer in Portland, Oregon. Apps, games, maps and IoT."
+    />
+    <meta property="og:image" content="https://www.jaredkrajewski.com/images/social-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { mockProjects } from "../data/portfolioData";
+import { projectsByMostRecent } from "../data/portfolioData";
 import ProjectPost from "../components/ProjectPost";
 
 function normalizeProjectName(name: string) {
@@ -8,7 +8,7 @@ function normalizeProjectName(name: string) {
 
 export default function ProjectDetail() {
   const { projectName } = useParams<{ projectName: string }>();
-  const project = mockProjects.find(
+  const project = projectsByMostRecent.find(
     (p) => normalizeProjectName(p.name) === projectName,
   );
 

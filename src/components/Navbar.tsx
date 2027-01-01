@@ -17,7 +17,8 @@ import Search from "./Search";
 export default function Navbar() {
   const location = useLocation();
   const [darkMode, setDarkMode] = useState(() => {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // index.html has already applied the saved choice, or the system's.
+    return document.documentElement.classList.contains("dark");
   });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -36,7 +37,11 @@ export default function Navbar() {
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
-    document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", darkMode ? "light" : "dark");
+    } catch {
+      // The choice just won't be remembered.
+    }
   };
 
   const navItems = [
@@ -111,6 +116,7 @@ export default function Navbar() {
 
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                 className="md:hidden flex items-center justify-center p-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 {isMenuOpen ? (

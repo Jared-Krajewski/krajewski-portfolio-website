@@ -1,22 +1,15 @@
 import { Link } from "react-router-dom";
 import { blogPosts } from "../data/portfolioData";
 import { technologyGroups } from "../data/technologiesData";
+import { timeSince } from "../utils/dates";
 
 export default function TechnologiesSidebar() {
   // Get the 3 most recent blog posts
   const recentPosts = blogPosts.slice(0, 3);
 
-  const formatTimeAgo = (dateString: string) => {
-    const date = new Date(dateString);
-    const now = new Date();
-    const diffTime = Math.abs(now.getTime() - date.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return "today";
-    if (diffDays === 1) return "1d ago";
-    if (diffDays < 7) return `${diffDays}d ago`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
-    return `${Math.floor(diffDays / 30)}mo ago`;
+  const formatTimeAgo = (day: string) => {
+    const since = timeSince(day);
+    return since === "today" ? since : `${since} ago`;
   };
 
   return (

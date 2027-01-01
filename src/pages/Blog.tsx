@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Calendar, Clock, ChevronDown, ChevronUp } from "lucide-react";
 import { blogPosts } from "../data/portfolioData";
+import { parseDay } from "../utils/dates";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -119,7 +120,7 @@ export default function Blog() {
                         <div className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
                           <span>
-                            {new Date(post.date).toLocaleDateString()}
+                            {parseDay(post.date).toLocaleDateString()}
                           </span>
                         </div>
                         <div className="flex items-center gap-1">

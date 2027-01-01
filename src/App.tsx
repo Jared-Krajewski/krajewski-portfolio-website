@@ -4,6 +4,7 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
+import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -12,10 +13,32 @@ import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import Privacy from "./pages/Privacy";
+import NotFound from "./pages/NotFound";
+import { projectsByMostRecent } from "./data/portfolioData";
+import { projectPath } from "./utils/projects";
 import { Analytics } from "@vercel/analytics/react";
+
+const pageTitles: Record<string, string> = {
+  "/projects": "Projects",
+  "/resume": "Resume",
+  "/contact": "Contact",
+  "/blog": "Blog",
+  "/privacy": "Privacy",
+};
+
+const titleFor = (path: string) => {
+  const title =
+    projectsByMostRecent.find((project) => projectPath(project) === path)?.name ??
+    pageTitles[`/${path.split("/")[1]}`];
+  return title ? `${title} | Jared Krajewski` : "Jared Krajewski";
+};
 
 function AnimatedRoutes() {
   const location = useLocation();
+
+  useEffect(() => {
+    document.title = titleFor(location.pathname);
+  }, [location.pathname]);
 
   return (
     <AnimatePresence mode="wait">
@@ -28,6 +51,7 @@ function AnimatedRoutes() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/privacy/:product" element={<Privacy />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>
   );

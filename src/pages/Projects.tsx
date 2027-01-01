@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import ProjectPost from "../components/ProjectPost";
 import { projectsByMostRecent } from "../data/portfolioData";
 import { useLocation } from "react-router-dom";
+import { projectSlug } from "../utils/projects";
 
 export default function Projects() {
   const location = useLocation();
@@ -14,8 +15,7 @@ export default function Projects() {
   useEffect(() => {
     if (projectName) {
       const idx = projectsByMostRecent.findIndex(
-        (p) =>
-          p.name.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() === projectName,
+        (p) => projectSlug(p) === projectName,
       );
       if (idx !== -1 && projectRefs.current[idx]) {
         projectRefs.current[idx].scrollIntoView({
@@ -47,10 +47,7 @@ export default function Projects() {
 
       <div className="space-y-4 max-w-[1200px] mx-auto">
         {projectsByMostRecent.map((project, index) => {
-          const normalizedName = project.name
-            .replace(/[^a-zA-Z0-9]/g, "")
-            .toLowerCase();
-          const highlight = projectName === normalizedName;
+          const highlight = projectName === projectSlug(project);
           return (
             <motion.div
               key={project.id}
