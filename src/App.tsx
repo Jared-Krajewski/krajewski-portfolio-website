@@ -14,7 +14,7 @@ import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
-import { projectsByMostRecent } from "./data/portfolioData";
+import { projectsByMostRecent, showBlog } from "./data/portfolioData";
 import { projectPath } from "./utils/projects";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -22,7 +22,7 @@ const pageTitles: Record<string, string> = {
   "/projects": "Projects",
   "/resume": "Resume",
   "/contact": "Contact",
-  "/blog": "Blog",
+  ...(showBlog && { "/blog": "Blog" }),
   "/privacy": "Privacy",
 };
 
@@ -48,7 +48,7 @@ function AnimatedRoutes() {
         <Route path="/projects/:projectName" element={<Projects />} />
         <Route path="/resume" element={<Resume />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/blog" element={<Blog />} />
+        {showBlog && <Route path="/blog" element={<Blog />} />}
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/privacy/:product" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />

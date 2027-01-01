@@ -4,6 +4,7 @@ import { Search as SearchIcon, X } from "lucide-react";
 import {
   projectsByMostRecent,
   blogPosts,
+  showBlog,
   type BlogPost,
 } from "../data/portfolioData";
 import { allTechnologies } from "../data/technologiesData";
@@ -58,7 +59,9 @@ export default function Search() {
         },
         { title: "Resume", url: "/resume", description: "View my resume" },
         { title: "Contact", url: "/contact", description: "Get in touch" },
-        { title: "Blog", url: "/blog", description: "Read my blog posts" },
+        ...(showBlog
+          ? [{ title: "Blog", url: "/blog", description: "Read my blog posts" }]
+          : []),
       ];
 
       pages.forEach((page) => {
@@ -94,7 +97,7 @@ export default function Search() {
       });
 
       // Search blog posts
-      blogPosts.forEach((post: BlogPost) => {
+      (showBlog ? blogPosts : []).forEach((post: BlogPost) => {
         const excerptText = Array.isArray(post.excerpt)
           ? post.excerpt.join(" ")
           : post.excerpt;

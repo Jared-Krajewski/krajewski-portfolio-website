@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { blogPosts } from "../data/portfolioData";
+import { blogPosts, showBlog } from "../data/portfolioData";
 import { technologyGroups } from "../data/technologiesData";
 import { timeSince } from "../utils/dates";
 
@@ -15,53 +15,55 @@ export default function TechnologiesSidebar() {
   return (
     <div className="space-y-2">
       {/* Recent Posts Card */}
-      <div className="bg-white dark:bg-linkedin-dark rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="px-3 py-3 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="font-semibold text-sm text-gray-900 dark:text-white">
-            Recent Updates
-          </h2>
-        </div>
-
-        <div className="px-3 py-3">
-          <div className="space-y-3">
-            {recentPosts.map((post) => (
-              <div key={post.id}>
-                <div className="flex items-center gap-2">
-                  <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
-                  <Link
-                    to="/blog"
-                    className="text-xs text-gray-900 dark:text-white hover:text-linkedin-blue font-semibold line-clamp-2"
-                  >
-                    {post.title}
-                  </Link>
-                </div>
-                <p className="text-xs text-gray-600 dark:text-gray-400 ml-3 mt-0.5">
-                  {formatTimeAgo(post.date)} • {post.readTime}
-                </p>
-              </div>
-            ))}
+      {showBlog && (
+        <div className="bg-white dark:bg-linkedin-dark rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="px-3 py-3 border-b border-gray-200 dark:border-gray-700">
+            <h2 className="font-semibold text-sm text-gray-900 dark:text-white">
+              Recent Updates
+            </h2>
           </div>
-          <Link
-            to="/blog"
-            className="text-xs text-gray-600 dark:text-gray-400 hover:text-linkedin-blue mt-3 flex items-center gap-1"
-          >
-            Show more
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+
+          <div className="px-3 py-3">
+            <div className="space-y-3">
+              {recentPosts.map((post) => (
+                <div key={post.id}>
+                  <div className="flex items-center gap-2">
+                    <div className="w-1 h-1 bg-gray-400 rounded-full"></div>
+                    <Link
+                      to="/blog"
+                      className="text-xs text-gray-900 dark:text-white hover:text-linkedin-blue font-semibold line-clamp-2"
+                    >
+                      {post.title}
+                    </Link>
+                  </div>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 ml-3 mt-0.5">
+                    {formatTimeAgo(post.date)} • {post.readTime}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <Link
+              to="/blog"
+              className="text-xs text-gray-600 dark:text-gray-400 hover:text-linkedin-blue mt-3 flex items-center gap-1"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </Link>
+              Show more
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Technologies Card */}
       <div className="bg-white dark:bg-linkedin-dark rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">

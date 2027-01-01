@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import Search from "./Search";
+import { showBlog } from "../data/portfolioData";
 
 export default function Navbar() {
   const location = useLocation();
@@ -49,7 +50,9 @@ export default function Navbar() {
     { icon: Briefcase, label: "Projects", path: "/projects" },
     { icon: FileText, label: "Resume", path: "/resume" },
     { icon: MessageSquare, label: "Messaging", path: "/contact" },
-    { icon: Bell, label: "Notifications", path: "/blog" },
+    ...(showBlog
+      ? [{ icon: Bell, label: "Notifications", path: "/blog" }]
+      : []),
     { icon: Lock, label: "Privacy", path: "/privacy" },
   ];
 

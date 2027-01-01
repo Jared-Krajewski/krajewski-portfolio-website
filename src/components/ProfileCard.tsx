@@ -48,6 +48,9 @@ export default function ProfileCard({ stats }: ProfileCardProps) {
           <p className="text-[12px] text-gray-600 dark:text-gray-400 mt-1">
             Full Stack & IoT Developer
           </p>
+          <p className="text-[12px] text-gray-600 dark:text-gray-400 mt-1 text-balance">
+            Robot Ops Engineer @ Simbe Robotics
+          </p>
           <p className="text-[12px] text-gray-500 dark:text-gray-500 mt-1">
             Portland, Oregon
           </p>

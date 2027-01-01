@@ -341,6 +341,13 @@ export const githubStats = {
   repositories: 24,
 };
 
+/**
+ * The blog is off for now. Set this to true to bring back the blog page,
+ * Notifications in the navbar, Recent Updates on the home page and blog posts
+ * in search.
+ */
+export const showBlog: boolean = false;
+
 export interface BlogPost {
   id: string;
   title: string;
