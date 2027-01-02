@@ -342,9 +342,8 @@ export const githubStats = {
 };
 
 /**
- * The blog is off for now. Set this to true to bring back the blog page,
- * Notifications in the navbar, Recent Updates on the home page and blog posts
- * in search.
+ * The blog is off for now. Set this to true to bring back the blog page and its
+ * link in the header.
  */
 export const showBlog: boolean = false;
 

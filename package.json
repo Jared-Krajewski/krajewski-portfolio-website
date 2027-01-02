@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "photos": "cd tools/photos && bun install --silent && node add.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

@@ -1,6 +1,6 @@
 # Jared Krajewski - Portfolio Website
 
-A LinkedIn-inspired portfolio website built with React, TypeScript, and Tailwind CSS.
+My portfolio, where projects ride a Saturn V from the ground to orbit. Built with React, TypeScript and Tailwind CSS.
 
 ## 🛠️ Tech Stack
 
@@ -26,3 +26,7 @@ bun run build
 # Preview production build
 bun run preview
 ```
+
+## 🌍 Adding photos
+
+Put photos and videos in `photos/`, then run `bun run photos`. It sorts them by the location saved in each one, converts them and moves the originals to the Trash. More in [photos/README.md](photos/README.md).

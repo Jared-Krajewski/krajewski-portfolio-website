@@ -1,4 +1,5 @@
-import { Download, FileText } from "lucide-react";
+import { Download } from "lucide-react";
+import SheetPage from "../components/site/SheetPage";
 
 export default function Resume() {
   const handleDownload = () => {
@@ -11,52 +12,41 @@ export default function Resume() {
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto px-4 py-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-            Resume
-          </h1>
-        </div>
+    <SheetPage
+      title="Resume"
+      action={
         <button
           onClick={handleDownload}
-          className="flex items-center gap-2 px-6 py-3 bg-linkedin-blue text-white rounded-full hover:bg-blue-700 transition-colors font-semibold"
+          className="flex min-h-[48px] shrink-0 items-center gap-2 rounded-full bg-[#c93f16] px-5 text-[17px] font-extrabold text-white shadow-[0_4px_0_#7d2209] hover:bg-[#b53711] active:translate-y-[3px] active:shadow-none md:mb-2 md:px-7 md:text-[19px]"
         >
-          <Download className="w-5 h-5" />
-          Download PDF
+          <Download className="h-5 w-5" />
+          <span className="hidden sm:inline">Download</span> PDF
         </button>
-      </div>
-
-      {/* Resume Content */}
-      <div className="flex justify-center">
-        <div className="bg-white dark:bg-gray-800 shadow-xl max-w-[850px] w-full p-16 space-y-2 border border-gray-200 dark:border-gray-700">
+      }
+    >
+      <div className="space-y-7">
           {/* Header */}
-          <div className="pb-2 text-center">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">
+          <div>
+            <h2 className="text-[34px] font-extrabold leading-none tracking-[-.03em] md:text-[48px]">
               JARED KRAJEWSKI
-            </h1>
-            <div className="text-sm text-gray-600 dark:text-gray-400 mb-1">
+            </h2>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[16px] font-semibold">
               <span>Portland, Oregon, USA</span>
-              <span className="mx-2">|</span>
               <span>Portfolio: jaredkrajewski.com</span>
-            </div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">
               <span>jared.krajewski.dev@gmail.com</span>
-              <span className="mx-2">|</span>
               <a
                 href="https://github.com/Jared-Krajewski"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-linkedin-blue"
+                className="underline decoration-1 underline-offset-4 hover:decoration-2"
               >
                 github.com/Jared-Krajewski
               </a>
-              <span className="mx-2">|</span>
               <a
                 href="https://www.linkedin.com/in/jared-krajewski/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-linkedin-blue"
+                className="underline decoration-1 underline-offset-4 hover:decoration-2"
               >
                 linkedin.com/in/jared-krajewski
               </a>
@@ -64,11 +54,11 @@ export default function Resume() {
           </div>
 
           {/* Summary */}
-          <section className="mt-5">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2 border-b-2 border-gray-800 dark:border-gray-300 pb-1">
+          <section>
+            <h2 className="mb-3 border-b-[3px] border-[#c93f16] pb-1.5 text-[21px] font-extrabold tracking-[-.01em]">
               SUMMARY
             </h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-sm">
+            <p className="text-[17px] font-medium leading-[1.55]">
               Software engineer specializing in IoT, edge systems, and
               infrastructure-backed applications. Production experience spans
               embedded firmware, backend services, Linux infrastructure, and
@@ -83,32 +73,32 @@ export default function Resume() {
 
           {/* Skills */}
           <section>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2 border-b-2 border-gray-800 dark:border-gray-300 pb-1">
+            <h2 className="mb-3 border-b-[3px] border-[#c93f16] pb-1.5 text-[21px] font-extrabold tracking-[-.01em]">
               SKILLS
             </h2>
-            <div className="space-y-1.5 text-gray-700 dark:text-gray-300 text-sm">
+            <div className="space-y-1.5 text-[17px] font-medium leading-[1.5]">
               <div>
-                <span className="font-semibold">Languages:</span> TypeScript,
+                <span className="font-extrabold">Languages:</span> TypeScript,
                 JavaScript, Go, Python, C++, Shell
               </div>
               <div>
-                <span className="font-semibold">Frontend & Mobile:</span> React,
+                <span className="font-extrabold">Frontend & Mobile:</span> React,
                 React Native, Expo, Tailwind CSS, SVG, D3.js
               </div>
               <div>
-                <span className="font-semibold">Backend & APIs:</span> Node.js,
+                <span className="font-extrabold">Backend & APIs:</span> Node.js,
                 Bun, Express, Echo, REST APIs, WebSockets, Supabase, OAuth/JWT
               </div>
               <div>
-                <span className="font-semibold">Infrastructure:</span> Linux,
+                <span className="font-extrabold">Infrastructure:</span> Linux,
                 Docker & Compose, GitHub Actions, CI/CD, Nginx, Make, Grafana
               </div>
               <div>
-                <span className="font-semibold">Data:</span> PostgreSQL,
+                <span className="font-extrabold">Data:</span> PostgreSQL,
                 InfluxDB, Redis, SQL, MariaDB, SQLite
               </div>
               <div>
-                <span className="font-semibold">IoT & Embedded:</span> Arduino,
+                <span className="font-extrabold">IoT & Embedded:</span> Arduino,
                 ESP32, BLE, WiFi, MQTT
               </div>
             </div>
@@ -116,28 +106,28 @@ export default function Resume() {
 
           {/* Work Experience */}
           <section>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2 border-b-2 border-gray-800 dark:border-gray-300 pb-1">
+            <h2 className="mb-3 border-b-[3px] border-[#c93f16] pb-1.5 text-[21px] font-extrabold tracking-[-.01em]">
               WORK EXPERIENCE
             </h2>
 
-            <div className="space-y-3">
+            <div className="space-y-7">
               {/* Job 1 */}
               <div>
-                <div className="flex justify-between items-start mb-1">
+                <div className="mb-2 flex flex-col justify-between gap-x-6 sm:flex-row">
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                    <h3 className="text-[20px] font-extrabold leading-tight">
                       LATERAL.systems
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm italic">
+                    <p className="text-[17px] font-extrabold">
                       Software Engineer (contract)
                     </p>
                   </div>
-                  <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
+                  <div className="shrink-0 text-[16px] font-medium opacity-80 sm:text-right">
                     <p>November 2023 - November 2025</p>
                     <p>Portland, OR</p>
                   </div>
                 </div>
-                <ul className="list-disc list-inside space-y-0.5 text-gray-700 dark:text-gray-300 ml-4 text-sm">
+                <ul className="ml-5 list-disc space-y-1.5 text-[17px] font-medium leading-[1.5] marker:text-[#c93f16]">
                   <li>
                     Led end-to-end development of a production IoT platform at
                     an early-stage AgTech startup, taking the system from
@@ -170,16 +160,16 @@ export default function Resume() {
 
               {/* Career Transition */}
               <div>
-                <div className="flex justify-between items-start mb-1">
+                <div className="mb-2 flex flex-col justify-between gap-x-6 sm:flex-row">
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                    <h3 className="text-[20px] font-extrabold leading-tight">
                       Career Transition - Independent Study
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm italic">
+                    <p className="text-[17px] font-extrabold">
                       Software Engineering
                     </p>
                   </div>
-                  <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
+                  <div className="shrink-0 text-[16px] font-medium opacity-80 sm:text-right">
                     <p>March 2022 - November 2023</p>
                   </div>
                 </div>
@@ -187,21 +177,21 @@ export default function Resume() {
 
               {/* Job 2 */}
               <div>
-                <div className="flex justify-between items-start mb-1">
+                <div className="mb-2 flex flex-col justify-between gap-x-6 sm:flex-row">
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                    <h3 className="text-[20px] font-extrabold leading-tight">
                       STERIS
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm italic">
+                    <p className="text-[17px] font-extrabold">
                       Field Service Representative
                     </p>
                   </div>
-                  <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
+                  <div className="shrink-0 text-[16px] font-medium opacity-80 sm:text-right">
                     <p>August 2018 - March 2022</p>
                     <p>Hartford, CT</p>
                   </div>
                 </div>
-                <ul className="list-disc list-inside space-y-0.5 text-gray-700 dark:text-gray-300 ml-4 text-sm">
+                <ul className="ml-5 list-disc space-y-1.5 text-[17px] font-medium leading-[1.5] marker:text-[#c93f16]">
                   <li>
                     Primary technical contact for regional healthcare territory;
                     installed, maintained, and calibrated complex medical
@@ -216,23 +206,23 @@ export default function Resume() {
 
               {/* Job 3 */}
               <div>
-                <div className="flex justify-between items-start mb-1">
+                <div className="mb-2 flex flex-col justify-between gap-x-6 sm:flex-row">
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
+                    <h3 className="text-[20px] font-extrabold leading-tight">
                       Ambulance Service of Manchester
                     </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm italic">
+                    <p className="text-[17px] font-extrabold">
                       Paramedic | Jan 2015 – Oct 2018
                       <br />
                       Emergency Medical Technician | Aug 2013 – Jan 2015
                     </p>
                   </div>
-                  <div className="text-right text-gray-600 dark:text-gray-400 text-sm">
+                  <div className="shrink-0 text-[16px] font-medium opacity-80 sm:text-right">
                     <p>August 2013 - October 2018</p>
                     <p>Manchester, CT</p>
                   </div>
                 </div>
-                <ul className="list-disc list-inside space-y-0.5 text-gray-700 dark:text-gray-300 ml-4 text-sm">
+                <ul className="ml-5 list-disc space-y-1.5 text-[17px] font-medium leading-[1.5] marker:text-[#c93f16]">
                   <li>
                     Delivered advanced prehospital care and clinical
                     decision-making in time-critical, high-stress environments.
@@ -244,13 +234,13 @@ export default function Resume() {
 
           {/* Projects */}
           <section>
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2 border-b-2 border-gray-800 dark:border-gray-300 pb-1">
+            <h2 className="mb-3 border-b-[3px] border-[#c93f16] pb-1.5 text-[21px] font-extrabold tracking-[-.01em]">
               PROJECTS
             </h2>
             <div className="space-y-2">
               <div>
-                <p className="text-gray-700 dark:text-gray-300 text-sm">
-                  <span className="font-semibold">trailscale.io:</span>{" "}
+                <p className="text-[17px] font-medium leading-[1.55]">
+                  <span className="font-extrabold">trailscale.io:</span>{" "}
                   Cross-platform backpacking gear and trip planning application
                   built with React Native and TypeScript. Published across iOS,
                   Android, and web with offline-first data modeling, interactive
@@ -258,8 +248,8 @@ export default function Resume() {
                 </p>
               </div>
               <div>
-                <p className="text-gray-700 dark:text-gray-300 text-sm">
-                  <span className="font-semibold">
+                <p className="text-[17px] font-medium leading-[1.55]">
+                  <span className="font-extrabold">
                     isatrainblocking12th.com:
                   </span>{" "}
                   Built a real-time transit monitor utilizing CV (SSIM, edge
@@ -271,13 +261,10 @@ export default function Resume() {
               </div>
             </div>
           </section>
-        </div>
+          <p className="text-[16px] font-medium opacity-80">
+            Last updated: June 2026
+          </p>
       </div>
-
-      <div className="mt-6 flex items-center justify-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-        <FileText className="w-5 h-5" />
-        <span>Last updated: June 2026</span>
-      </div>
-    </div>
+    </SheetPage>
   );
 }

@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import SheetPage from "../components/site/SheetPage";
 
 interface PrivacyContent {
   product: string;
@@ -86,75 +86,67 @@ Thank you for using Jim!`,
   },
 ];
 
-export default function Privacy() {
-  const navigate = useNavigate();
-  const { product } = useParams<{ product: string }>();
+/** Policies are written as plain text. A short first line with more under it is a heading. */
+function Policy({ content }: { content: string }) {
+  const [opening, ...blocks] = content.split("\n\n");
+  const [title, ...dates] = opening.split("\n");
 
-  // Default to first product if no product specified
-  const activeProduct = product || privacyPolicies[0].product;
-  const activePolicy =
-    privacyPolicies.find((p) => p.product === activeProduct) ||
+  return (
+    <div className="text-[17px] font-medium leading-[1.6] md:text-[18px]">
+      <h2 className="text-[30px] font-extrabold leading-[1.05] tracking-[-.025em] md:text-[42px]">
+        {title}
+      </h2>
+      <p className="mt-2 font-semibold opacity-80">{dates.join(" ")}</p>
+      {blocks.map((block) => {
+        const lines = block.split("\n");
+        if (lines[0].startsWith("•"))
+          return (
+            <ul key={block} className="ml-5 mt-4 list-disc space-y-1.5 marker:text-[#c93f16]">
+              {lines.map((line) => (
+                <li key={line}>{line.replace(/^•\s*/, "")}</li>
+              ))}
+            </ul>
+          );
+        const hasHeading = lines.length > 1;
+        return (
+          <section key={block} className={hasHeading ? "mt-8" : "mt-4"}>
+            {hasHeading && (
+              <h3 className="mb-1.5 text-[21px] font-extrabold tracking-[-.01em]">
+                {lines[0]}
+              </h3>
+            )}
+            <p>{lines.slice(hasHeading ? 1 : 0).join(" ")}</p>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function Privacy() {
+  const { product } = useParams<{ product: string }>();
+  const active =
+    privacyPolicies.find((policy) => policy.product === product) ??
     privacyPolicies[0];
 
   return (
-    <motion.div
-      initial={{ width: "66.666667%", opacity: 0 }}
-      animate={{ width: "100%", opacity: 1 }}
-      exit={{ width: "66.666667%", opacity: 0 }}
-      transition={{ duration: 0.4, ease: "easeInOut" }}
-      className="max-w-[1400px] mx-auto px-4 py-6"
-    >
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.2, duration: 0.3 }}
-        className="mb-6 max-w-[1200px] mx-auto"
-      >
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-          Privacy Policy
-        </h1>
-
-        {/* Tabs */}
-        <div className="flex gap-2 border-b border-gray-300 dark:border-gray-700 mb-6">
-          {privacyPolicies.map((policy) => (
-            <button
+    <SheetPage title="Privacy Policy">
+      <nav aria-label="Apps" className="mb-9 flex gap-7 text-[19px] font-bold">
+        {privacyPolicies.map((policy) => {
+          const isActive = policy === active;
+          return (
+            <Link
               key={policy.product}
-              onClick={() => navigate(`/privacy/${policy.product}`)}
-              className={`px-6 py-3 font-medium transition-all relative ${
-                activeProduct === policy.product
-                  ? "text-linkedin-blue dark:text-linkedin-blue"
-                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
-              }`}
+              to={`/privacy/${policy.product}`}
+              aria-current={isActive ? "page" : undefined}
+              className={`decoration-[3px] underline-offset-[7px] hover:underline ${isActive ? "underline decoration-[#c93f16]" : "opacity-75"}`}
             >
               {policy.displayName}
-              {activeProduct === policy.product && (
-                <motion.div
-                  layoutId="activeTab"
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-linkedin-blue"
-                  initial={false}
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* Content Area */}
-        <motion.div
-          key={activeProduct}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.3 }}
-          className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8"
-        >
-          <div className="prose dark:prose-invert max-w-none">
-            <div className="whitespace-pre-wrap text-gray-800 dark:text-gray-200">
-              {activePolicy.content}
-            </div>
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+            </Link>
+          );
+        })}
+      </nav>
+      <Policy key={active.product} content={active.content} />
+    </SheetPage>
   );
 }

@@ -1,0 +1,3 @@
+# The pages are fine to read. The photo and video files are big, so please leave those alone.
+User-agent: *
+Disallow: /photos/

@@ -1,0 +1,1360 @@
+[
+  {
+    "name": "Whistler",
+    "region": "British Columbia",
+    "lat": 50,
+    "lon": -123,
+    "photos": [
+      {
+        "id": "whistler-0674646c",
+        "width": 360,
+        "height": 480,
+        "taken": "2026-09-24",
+        "alt": "A black rock peak above bare slopes and a small lake"
+      },
+      {
+        "id": "whistler-4d7d93a7",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2026-09-24T10:04:09.623",
+        "alt": "A boardwalk through a golden meadow, toward a rocky peak"
+      },
+      {
+        "id": "whistler-798cd453",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2026-09-24T11:26:44.415",
+        "alt": "Standing on a rocky summit above a turquoise lake and snowy mountains"
+      }
+    ]
+  },
+  {
+    "name": "Dolomites",
+    "region": "Italy",
+    "lat": 46.5,
+    "lon": 11.8,
+    "photos": [
+      {
+        "id": "dolomites-a3dbfb03",
+        "width": 768,
+        "height": 1024,
+        "taken": "2024-08-31",
+        "alt": "Gray cliffs above green meadows and a wooden hut"
+      }
+    ]
+  },
+  {
+    "name": "Glacier National Park",
+    "region": "Montana",
+    "lat": 48.7,
+    "lon": -113.7,
+    "photos": [
+      {
+        "id": "glacier-national-park-d34b814a",
+        "width": 865,
+        "height": 834,
+        "taken": "2025-08-14T06:53:46.277",
+        "alt": "Jared smiling, with sunlit mountains behind"
+      },
+      {
+        "id": "glacier-national-park-40de340e",
+        "width": 720,
+        "height": 1280,
+        "video": true,
+        "taken": "2025-08-14T11:05:16",
+        "alt": "Bighorn sheep grazing in a green meadow below hazy mountains"
+      },
+      {
+        "id": "glacier-national-park-5581b553",
+        "width": 720,
+        "height": 1280,
+        "video": true,
+        "alt": "Two hikers on a trail through a green meadow, under pink clouds"
+      }
+    ]
+  },
+  {
+    "name": "Goat Rocks",
+    "region": "Washington",
+    "lat": 46.5,
+    "lon": -121.4,
+    "photos": [
+      {
+        "id": "goat-rocks-63265266",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-08-03T20:38:12.581",
+        "alt": "An orange sunset over a mountain valley, with a snowy volcano in the distance"
+      }
+    ]
+  },
+  {
+    "name": "Valbona",
+    "region": "Albania",
+    "lat": 42.4,
+    "lon": 20,
+    "photos": [
+      {
+        "id": "valbona-68fe822f",
+        "width": 768,
+        "height": 1024,
+        "taken": "2026-08-29",
+        "alt": "Jared on a rocky mountain pass, with a black and white dog"
+      },
+      {
+        "id": "valbona-519da7d1",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2026-08-29T07:46:05.065",
+        "alt": "Sunflowers and a cornfield below pale, jagged mountains"
+      }
+    ]
+  },
+  {
+    "name": "Nara",
+    "region": "Japan",
+    "lat": 34.7,
+    "lon": 135.8,
+    "photos": [
+      {
+        "id": "nara-7e3224c7",
+        "width": 308,
+        "height": 560,
+        "alt": "Jared on a sunlit path, with a red torii gate and a deer behind"
+      }
+    ]
+  },
+  {
+    "name": "Columbia Gorge",
+    "region": "Washington",
+    "lat": 45.7,
+    "lon": -121.7,
+    "photos": [
+      {
+        "id": "columbia-gorge-ed36b4a6",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-09T16:55:13.734",
+        "alt": "Orchards and forest spread out below a snowy volcano"
+      },
+      {
+        "id": "columbia-gorge-b87a30ee",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-04-14T15:09:43.764",
+        "alt": "Jared in the snow with trekking poles, and a white volcano on the horizon"
+      },
+      {
+        "id": "columbia-gorge-d8e57ed0",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-04-28T10:27:18.888",
+        "alt": "Yellow wildflowers on a hillside high above the Columbia River"
+      },
+      {
+        "id": "columbia-gorge-edf1bc01",
+        "width": 1280,
+        "height": 1600,
+        "alt": "A tall waterfall in a mossy gorge, with someone tiny on the path behind it"
+      }
+    ]
+  },
+  {
+    "name": "Great Sand Dunes National Park",
+    "region": "Colorado",
+    "lat": 37.7,
+    "lon": -105.5,
+    "photos": [
+      {
+        "id": "great-sand-dunes-national-park-5b7a9eae",
+        "width": 1600,
+        "height": 852,
+        "taken": "2022-05-30T17:35:14",
+        "alt": "Sand dunes across a wide, grassy plain"
+      }
+    ]
+  },
+  {
+    "name": "Arches National Park",
+    "region": "Utah",
+    "lat": 38.7,
+    "lon": -109.5,
+    "photos": [
+      {
+        "id": "moab-acdb6458",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-06-14T19:08:54.805",
+        "alt": "Two red rock arches that meet against a blue sky"
+      }
+    ]
+  },
+  {
+    "name": "Midway",
+    "region": "Utah",
+    "lat": 40.5,
+    "lon": -111.5,
+    "photos": [
+      {
+        "id": "midway-2b8bb545",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-06-17T08:24:52.885",
+        "alt": "A wooden dock and a blue pool inside a cave, lit from a hole above"
+      },
+      {
+        "id": "midway-0a2b98b8",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-06-17T08:32:12.613",
+        "alt": "A blue hot spring inside a rock dome, lit through a hole in the top"
+      }
+    ]
+  },
+  {
+    "name": "Twin Falls",
+    "region": "Idaho",
+    "lat": 42.6,
+    "lon": -114.4,
+    "photos": [
+      {
+        "id": "twin-falls-1d8fa7a1",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-06-18T08:53:53.188",
+        "alt": "Wide waterfalls dropping over pale rock into a green pool"
+      }
+    ]
+  },
+  {
+    "name": "Crater Lake National Park",
+    "region": "Oregon",
+    "lat": 42.9,
+    "lon": -122.2,
+    "photos": [
+      {
+        "id": "crater-lake-national-park-b1af1c44",
+        "width": 1600,
+        "height": 1205,
+        "taken": "2022-07-10T15:35:30.765",
+        "alt": "A deep blue lake in a volcanic crater, with an island near the shore"
+      }
+    ]
+  },
+  {
+    "name": "Redwood National Park",
+    "region": "California",
+    "lat": 41.7,
+    "lon": -124.1,
+    "photos": [
+      {
+        "id": "redwood-national-park-bbeb875c",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-12T09:55:53.838",
+        "alt": "Sunbeams through foggy redwoods above a floor of ferns"
+      },
+      {
+        "id": "redwood-national-park-992afb22",
+        "width": 1440,
+        "height": 1440,
+        "alt": "Looking straight up at redwoods in the fog"
+      }
+    ]
+  },
+  {
+    "name": "Brookings",
+    "region": "Oregon",
+    "lat": 42.2,
+    "lon": -124.4,
+    "photos": [
+      {
+        "id": "brookings-7d5ed655",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-20T15:46:04.922",
+        "alt": "A narrow inlet between forested sea cliffs"
+      }
+    ]
+  },
+  {
+    "name": "Mount Ellinor",
+    "region": "Washington",
+    "lat": 47.5,
+    "lon": -123.3,
+    "photos": [
+      {
+        "id": "near-belfair-5728be5e",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2024-07-06T09:37:54.863",
+        "alt": "Forested hills and a distant sound, with a volcano on the horizon"
+      }
+    ]
+  },
+  {
+    "name": "Bay of Naples",
+    "region": "Italy",
+    "lat": 40.6,
+    "lon": 14.4,
+    "photos": [
+      {
+        "id": "pompei-c660b4b6",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-08-21T12:07:55.806",
+        "alt": "A stone street between the ruined walls of Pompeii"
+      },
+      {
+        "id": "anacapri-568aa66d",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-08-22T12:07:14.192",
+        "alt": "Cliffs above a blue sea dotted with boats"
+      },
+      {
+        "id": "anacapri-a164d87c",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2024-08-23T08:03:04.820",
+        "alt": "A sea pool ringed by rock, with a gap out to the water"
+      }
+    ]
+  },
+  {
+    "name": "Marsciano",
+    "region": "Italy",
+    "lat": 43,
+    "lon": 12.3,
+    "photos": [
+      {
+        "id": "marsciano-8770da21",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-08-24T18:21:57.463",
+        "alt": "A pool looking out over golden farmland"
+      }
+    ]
+  },
+  {
+    "name": "Cembra",
+    "region": "Italy",
+    "lat": 46.2,
+    "lon": 11.2,
+    "photos": [
+      {
+        "id": "cembra-8aaaf651",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-08-29T19:55:04.253",
+        "alt": "Terraced vineyards and blue hills at dusk"
+      }
+    ]
+  },
+  {
+    "name": "Venice",
+    "region": "Italy",
+    "lat": 45.4,
+    "lon": 12.3,
+    "photos": [
+      {
+        "id": "venice-665344fa",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-09-01T15:32:54.406",
+        "alt": "An iron footbridge over a narrow canal between old brick buildings"
+      }
+    ]
+  },
+  {
+    "name": "Moro",
+    "region": "Oregon",
+    "lat": 45.4,
+    "lon": -120.8,
+    "photos": [
+      {
+        "id": "moro-a361da50",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2024-12-04T10:41:11.160",
+        "alt": "Three snowy volcanoes above a sea of cloud, from a plane"
+      },
+      {
+        "id": "moro-d6289651",
+        "width": 1234,
+        "height": 1600,
+        "taken": "2025-08-13T07:08:24.299",
+        "alt": "Golden fields with a volcano on the horizon"
+      }
+    ]
+  },
+  {
+    "name": "Sapporo",
+    "region": "Japan",
+    "lat": 43,
+    "lon": 141.2,
+    "photos": [
+      {
+        "id": "sapporo-df2964db",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-13T20:08:28.990",
+        "alt": "Dinner in a gray robe beside paper screens"
+      },
+      {
+        "id": "sapporo-4d8f7fe2",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-03-13T21:36:27.856",
+        "alt": "Steam rising from a dark wooden hot spring bath"
+      },
+      {
+        "id": "sapporo-003965ff",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-15T14:23:14.114",
+        "alt": "A snowman in front of the Sapporo TV Tower"
+      }
+    ]
+  },
+  {
+    "name": "Tokyo",
+    "region": "Japan",
+    "lat": 35.7,
+    "lon": 139.8,
+    "photos": [
+      {
+        "id": "tokyo-a76e5e49",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-17T17:49:44.507",
+        "alt": "The city at sunset from high above, with Mt. Fuji on the horizon"
+      },
+      {
+        "id": "tokyo-b1200e23",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-03-19T19:33:08.260",
+        "alt": "Rows of paper lanterns at night beside Senso-ji temple"
+      },
+      {
+        "id": "tokyo-f555af53",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-05-16T15:50:40.303",
+        "alt": "Sumo wrestlers in a circle on the ring, in a packed arena"
+      }
+    ]
+  },
+  {
+    "name": "Aso",
+    "region": "Japan",
+    "lat": 32.9,
+    "lon": 131.1,
+    "photos": [
+      {
+        "id": "aso-9615adf2",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-11T09:52:56.334",
+        "alt": "A small pointed hut made of straw"
+      },
+      {
+        "id": "aso-26477f7f",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-11T11:48:23.963",
+        "alt": "Mossy stone steps lined with lanterns, leading up through tall cedars"
+      },
+      {
+        "id": "aso-349c24d9",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-04-08T11:21:24.173",
+        "alt": "A wooden shrine gate beside cherry trees in bloom"
+      },
+      {
+        "id": "aso-81a350eb",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-04-08T13:55:39.727",
+        "alt": "Steam rising from a volcanic crater, with red rock in front"
+      },
+      {
+        "id": "aso-dcf0b1d4",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-04-27T11:08:43.589",
+        "alt": "Cake and coffee on an outdoor table in the sun"
+      },
+      {
+        "id": "aso-456d547e",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-04-27T18:10:15.751",
+        "alt": "Rows of green barley running toward a low sun"
+      }
+    ]
+  },
+  {
+    "name": "Osaka",
+    "region": "Japan",
+    "lat": 34.7,
+    "lon": 135.4,
+    "photos": [
+      {
+        "id": "osaka-99d35e6e",
+        "width": 1143,
+        "height": 1600,
+        "taken": "2025-03-21T22:58:51.851",
+        "alt": "Jared on a bridge in front of neon signs reflected in a canal"
+      },
+      {
+        "id": "osaka-52aef89a",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-26T22:12:27.281",
+        "alt": "Tsutenkaku tower at night, above a street of bright signs"
+      },
+      {
+        "id": "amagasaki-f5b66809",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-05-02T16:41:05.566",
+        "alt": "A giant Gundam robot kneeling with one arm raised"
+      }
+    ]
+  },
+  {
+    "name": "Kamakura",
+    "region": "Japan",
+    "lat": 35.3,
+    "lon": 139.5,
+    "photos": [
+      {
+        "id": "kamakura-278d9bf0",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-05-14T13:13:44.903",
+        "alt": "A bronze temple bell in a garden"
+      },
+      {
+        "id": "kamakura-a8dd9559",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-05-14T14:05:55.499",
+        "alt": "The Great Buddha, a giant bronze statue, against a blue sky"
+      },
+      {
+        "id": "kamakura-9518cbbe",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-05-14T18:27:02.760",
+        "alt": "The sun setting over the sea beside Mt. Fuji"
+      }
+    ]
+  },
+  {
+    "name": "Krabi",
+    "region": "Thailand",
+    "lat": 8.1,
+    "lon": 98.8,
+    "photos": [
+      {
+        "id": "ban-ao-nang-4ce4d042",
+        "width": 720,
+        "height": 1280,
+        "video": true,
+        "taken": "2025-05-31T13:07:29",
+        "alt": "Kayaking clear water past mangroves"
+      },
+      {
+        "id": "ban-ao-nang-f96a8ba8",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-06-06T06:01:01.586",
+        "alt": "A red sunrise over misty jungle and limestone hills"
+      },
+      {
+        "id": "krabi-b65bf9fa",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-06-06T06:38:31.811",
+        "alt": "A coffee grinder on a railing, above misty jungle and limestone hills"
+      },
+      {
+        "id": "krabi-3d0823ab",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-06-07T06:47:32.951",
+        "alt": "Sun breaking through heavy clouds, seen from a mountaintop temple"
+      },
+      {
+        "id": "ban-ao-nang-c324531b",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-06-12T12:04:47.889",
+        "alt": "The bow of a longtail boat, heading for a limestone island"
+      },
+      {
+        "id": "krabi-ca59b6aa",
+        "width": 1280,
+        "height": 720,
+        "video": true,
+        "taken": "2025-06-13T14:41:46",
+        "alt": "A beach between two bays and limestone cliffs, seen from a viewpoint"
+      }
+    ]
+  },
+  {
+    "name": "Mae Ai",
+    "region": "Thailand",
+    "lat": 20.1,
+    "lon": 99.4,
+    "photos": [
+      {
+        "id": "mae-ai-8e695158",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-07-01T10:51:59.193",
+        "alt": "Thatched huts beside a dirt road"
+      }
+    ]
+  },
+  {
+    "name": "Mae Salong",
+    "region": "Thailand",
+    "lat": 20.2,
+    "lon": 99.6,
+    "photos": [
+      {
+        "id": "near-mae-chan-09912a2d",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-07-01T16:24:15.246",
+        "alt": "Villages scattered over green mountain ridges"
+      }
+    ]
+  },
+  {
+    "name": "Chiang Rai",
+    "region": "Thailand",
+    "lat": 19.8,
+    "lon": 99.8,
+    "photos": [
+      {
+        "id": "chiang-rai-c6a3a59d",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-07-04T13:05:40.384",
+        "alt": "An ornate white temple under dark clouds"
+      }
+    ]
+  },
+  {
+    "name": "Olympic National Park",
+    "region": "Washington",
+    "lat": 47.8,
+    "lon": -123.7,
+    "photos": [
+      {
+        "id": "olympic-national-park-8fdc9f9e",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-08-29T18:00:28.632",
+        "alt": "A glacier and a long waterfall at the head of a forested valley"
+      },
+      {
+        "id": "olympic-national-park-e6436f72",
+        "width": 1228,
+        "height": 1600,
+        "taken": "2025-08-30T14:10:18.613",
+        "alt": "Backpacking along a rocky, glacier-blue river through old forest"
+      }
+    ]
+  },
+  {
+    "name": "Mt. Hood",
+    "region": "Oregon",
+    "lat": 45.4,
+    "lon": -121.7,
+    "photos": [
+      {
+        "id": "mount-hood-village-adbe5163",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-09-22T13:12:53.706",
+        "alt": "A trail across a bare slope, with two snowy volcanoes in the distance"
+      },
+      {
+        "id": "mount-hood-village-b80caff9",
+        "width": 720,
+        "height": 1280,
+        "video": true,
+        "taken": "2026-07-11T20:41:14",
+        "alt": "Tents in an alpine meadow at sunset"
+      },
+      {
+        "id": "mt-hood-a5269242",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2026-07-11T20:41:41.271",
+        "alt": "Two tents on an alpine meadow under a sunset"
+      }
+    ]
+  },
+  {
+    "name": "Portland",
+    "region": "Oregon",
+    "lat": 45.5,
+    "lon": -122.7,
+    "photos": [
+      {
+        "id": "portland-3860d931",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-05-10T23:13:58.495",
+        "alt": "Purple northern lights above a dark treeline and power lines"
+      },
+      {
+        "id": "portland-d45e21b0",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2026-03-21T18:52:00.130",
+        "alt": "The Portland, Oregon sign above Old Town"
+      },
+      {
+        "id": "portland-4d5e125f",
+        "width": 851,
+        "height": 1600,
+        "taken": "2026-03-21T19:05:22.516",
+        "alt": "Cherry blossoms along the waterfront, with the Steel Bridge behind"
+      }
+    ]
+  },
+  {
+    "name": "Mount St. Helens",
+    "region": "Washington",
+    "lat": 46.2,
+    "lon": -122.2,
+    "photos": [
+      {
+        "id": "ape-cave-18d52bb5",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-08T07:13:23.043",
+        "alt": "A trail along a steep slope above a sea of clouds"
+      },
+      {
+        "id": "ape-cave-4c325f69",
+        "width": 1600,
+        "height": 836,
+        "taken": "2022-07-08T08:03:10.256",
+        "alt": "Red and purple wildflowers below a volcano with its top in the clouds"
+      },
+      {
+        "id": "ape-cave-d8d48a94",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-08T17:00:48.210",
+        "alt": "Standing in a dark lava tube, where daylight falls on bright green moss"
+      }
+    ]
+  },
+  {
+    "name": "Johnson Space Center",
+    "region": "Texas",
+    "lat": 29.6,
+    "lon": -95.1,
+    "photos": [
+      {
+        "id": "league-city-ef01c5f1",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-03-09T15:17:18.826",
+        "alt": "The five engines of a Saturn V rocket lying on its side in a hangar"
+      }
+    ]
+  },
+  {
+    "name": "Udvar-Hazy Center",
+    "region": "Virginia",
+    "lat": 38.9,
+    "lon": -77.4,
+    "photos": [
+      {
+        "id": "chantilly-289efc6c",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-05-12T12:30:03.034",
+        "alt": "Space Shuttle Discovery in a museum hangar"
+      }
+    ]
+  },
+  {
+    "name": "Kennedy Space Center",
+    "region": "Florida",
+    "lat": 28.5,
+    "lon": -80.7,
+    "photos": [
+      {
+        "id": "merritt-island-6f7ee389",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-05-17T09:23:47.182",
+        "alt": "Space Shuttle Atlantis, tilted as if in flight"
+      },
+      {
+        "id": "merritt-island-43f24f20",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-05-17T09:28:43.465",
+        "alt": "Space Shuttle Atlantis with its robotic arm reaching up"
+      },
+      {
+        "id": "kennedy-space-center-0b60c23e",
+        "width": 1280,
+        "height": 720,
+        "alt": "A rocket climbing on a long flame against a blue-gray sky"
+      },
+      {
+        "id": "kennedy-space-center-cf2c0f2d",
+        "width": 1280,
+        "height": 720,
+        "alt": "A rocket high up, leaving a thick white trail"
+      },
+      {
+        "id": "kennedy-space-center-dafe5e9f",
+        "width": 1280,
+        "height": 854,
+        "alt": "A rocket lifting off above clouds of smoke"
+      }
+    ]
+  },
+  {
+    "name": "Bishop Castle",
+    "region": "Colorado",
+    "lat": 38.1,
+    "lon": -105.1,
+    "photos": [
+      {
+        "id": "near-colorado-city-37c8dd16",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-05-31T09:50:38.637",
+        "alt": "Inside a stone castle's hall, with a glass roof and arched windows"
+      },
+      {
+        "id": "bishop-castle-0db411e7",
+        "width": 1440,
+        "height": 1440,
+        "alt": "A stone castle with tall towers in a pine forest, seen from above"
+      }
+    ]
+  },
+  {
+    "name": "Cannon Beach",
+    "region": "Oregon",
+    "lat": 45.9,
+    "lon": -124,
+    "photos": [
+      {
+        "id": "cannon-beach-31e50677",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-25T20:26:41.943",
+        "alt": "Haystack Rock at sunset, reflected in the wet sand"
+      },
+      {
+        "id": "cannon-beach-00355bed",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-09-07T14:07:44.986",
+        "alt": "Waves curling around a rocky point, seen from above"
+      },
+      {
+        "id": "cannon-beach-f684f79a",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-12-22T13:53:19.955",
+        "alt": "Rough surf on black rocks below a steep, wooded cliff"
+      }
+    ]
+  },
+  {
+    "name": "Astoria",
+    "region": "Oregon",
+    "lat": 46.3,
+    "lon": -123.9,
+    "photos": [
+      {
+        "id": "astoria-bd99b798",
+        "width": 1205,
+        "height": 1600,
+        "taken": "2022-07-30T08:29:50.490",
+        "alt": "A large bird perched on driftwood beside a foggy bay"
+      }
+    ]
+  },
+  {
+    "name": "Rome",
+    "region": "Italy",
+    "lat": 41.9,
+    "lon": 12.5,
+    "photos": [
+      {
+        "id": "rome-0d19bf28",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-05-20T17:53:04.035",
+        "alt": "A banana held up in front of the Colosseum"
+      },
+      {
+        "id": "rome-c5370995",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-05-21T15:54:55.281",
+        "alt": "St. Peter's Basilica reflected in a puddle"
+      }
+    ]
+  },
+  {
+    "name": "Heidelberg",
+    "region": "Germany",
+    "lat": 49.4,
+    "lon": 8.7,
+    "photos": [
+      {
+        "id": "heidelberg-175cefa5",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-05-23T12:44:27.333",
+        "alt": "Heidelberg Castle on a green hill above the old town"
+      }
+    ]
+  },
+  {
+    "name": "Amsterdam",
+    "region": "Netherlands",
+    "lat": 52.4,
+    "lon": 4.9,
+    "photos": [
+      {
+        "id": "amsterdam-18fd8114",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-05-29T22:41:10.962",
+        "alt": "A canal at dusk, lined with trees and brick houses"
+      }
+    ]
+  },
+  {
+    "name": "Berlin",
+    "region": "Germany",
+    "lat": 52.5,
+    "lon": 13.2,
+    "photos": [
+      {
+        "id": "charlottenburg-6e699081",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-06-02T18:37:19.270",
+        "alt": "A white radar dome above graffiti-covered buildings and a forest"
+      }
+    ]
+  },
+  {
+    "name": "Salzburg",
+    "region": "Austria",
+    "lat": 47.8,
+    "lon": 13,
+    "photos": [
+      {
+        "id": "salzburg-41cccb5f",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-06-13T18:42:24.545",
+        "alt": "Salzburg's old town and cathedral, seen past a cannon in a fortress window"
+      }
+    ]
+  },
+  {
+    "name": "Technik Museum Speyer",
+    "region": "Germany",
+    "lat": 49.3,
+    "lon": 8.5,
+    "photos": [
+      {
+        "id": "heidelberg-fac20ba1",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-06-15T10:50:55.174",
+        "alt": "A Buran space shuttle in a museum hangar, above a charred landing capsule"
+      }
+    ]
+  },
+  {
+    "name": "Stuttgart",
+    "region": "Germany",
+    "lat": 48.8,
+    "lon": 9.2,
+    "photos": [
+      {
+        "id": "stuttgart-06f67e5f",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2023-06-16T12:27:59.014",
+        "alt": "Silver vintage race cars lined up in a dark museum hall"
+      }
+    ]
+  },
+  {
+    "name": "Colorado National Monument",
+    "region": "Colorado",
+    "lat": 39.1,
+    "lon": -108.7,
+    "photos": [
+      {
+        "id": "colorado-national-monument-1837a20b",
+        "width": 774,
+        "height": 1600,
+        "alt": "Red rock towers and a canyon under evening clouds"
+      }
+    ]
+  },
+  {
+    "name": "Olympic Game Farm",
+    "region": "Washington",
+    "lat": 48.1,
+    "lon": -123.1,
+    "photos": [
+      {
+        "id": "olympic-game-farm-1e151f36",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Jared laughing as a bison leans in the car window for a slice of bread"
+      }
+    ]
+  },
+  {
+    "name": "Lincoln City",
+    "region": "Oregon",
+    "lat": 45.1,
+    "lon": -124,
+    "photos": [
+      {
+        "id": "lincoln-city-6f6e9433",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-07-13T12:15:20.126",
+        "alt": "A misty beach below a headland lined with pines"
+      }
+    ]
+  },
+  {
+    "name": "Naples",
+    "region": "Italy",
+    "lat": 40.9,
+    "lon": 14.3,
+    "photos": [
+      {
+        "id": "naples-7305e9ec",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2024-08-20T14:59:43.119",
+        "alt": "A narrow cobbled street between tall old buildings"
+      }
+    ]
+  },
+  {
+    "name": "The Enchantments",
+    "region": "Washington",
+    "lat": 47.5,
+    "lon": -120.8,
+    "photos": [
+      {
+        "id": "leavenworth-67ef2a63",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2024-10-17T12:42:23.763",
+        "alt": "Golden larches among granite slabs, with mountains behind"
+      }
+    ]
+  },
+  {
+    "name": "Depoe Bay",
+    "region": "Oregon",
+    "lat": 44.7,
+    "lon": -124.1,
+    "photos": [
+      {
+        "id": "depoe-bay-5fbb02c1",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-01-11T09:50:02.291",
+        "alt": "Waves breaking on golden rocks below dark clouds and a piece of rainbow"
+      }
+    ]
+  },
+  {
+    "name": "Red Canyon",
+    "region": "Wyoming",
+    "lat": 42.6,
+    "lon": -108.6,
+    "photos": [
+      {
+        "id": "near-lander-9f6b3d21",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-02-20T15:00:09.482",
+        "alt": "A ridge of red rock across a snow-dusted valley"
+      }
+    ]
+  },
+  {
+    "name": "Gillette",
+    "region": "Wyoming",
+    "lat": 44.3,
+    "lon": -105.4,
+    "photos": [
+      {
+        "id": "gillette-8bacba3f",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-02-21T06:44:18.406",
+        "alt": "Smokestacks against a bright orange sunrise"
+      }
+    ]
+  },
+  {
+    "name": "Fukuoka",
+    "region": "Japan",
+    "lat": 33.6,
+    "lon": 130.4,
+    "photos": [
+      {
+        "id": "fukuoka-756d9e4e",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-09T10:21:12.706",
+        "alt": "A tiled building with a sign that says FUK COFFEE"
+      }
+    ]
+  },
+  {
+    "name": "Kagoshima",
+    "region": "Japan",
+    "lat": 31.6,
+    "lon": 130.6,
+    "photos": [
+      {
+        "id": "kagoshima-9c2d9439",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-03-13T07:11:08.614",
+        "alt": "The Sakurajima volcano across the bay from the city"
+      }
+    ]
+  },
+  {
+    "name": "Lake Toya",
+    "region": "Japan",
+    "lat": 42.6,
+    "lon": 140.8,
+    "photos": [
+      {
+        "id": "date-e684166f",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-03-14T14:48:58.111",
+        "alt": "A lake ringed by snowy hills, with islands in the middle"
+      }
+    ]
+  },
+  {
+    "name": "Kyoto",
+    "region": "Japan",
+    "lat": 35,
+    "lon": 135.7,
+    "photos": [
+      {
+        "id": "kyoto-5b67f351",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-03-23T08:09:10.548",
+        "alt": "A path curving through a tall bamboo grove"
+      },
+      {
+        "id": "kyoto-3f1bae0e",
+        "width": 739,
+        "height": 1600,
+        "taken": "2025-03-23T17:41:47.368",
+        "alt": "Jared walking through a tunnel of orange torii gates"
+      },
+      {
+        "id": "kyoto-83c117af",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-03-23T18:16:47.316",
+        "alt": "The city at dusk, seen from a hillside shrine"
+      }
+    ]
+  },
+  {
+    "name": "Singapore",
+    "region": "",
+    "lat": 1.4,
+    "lon": 104,
+    "photos": [
+      {
+        "id": "singapore-9bdd1a25",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-05-28T12:48:40.930",
+        "alt": "An indoor waterfall pouring through a glass dome into a garden"
+      }
+    ]
+  },
+  {
+    "name": "Pai",
+    "region": "Thailand",
+    "lat": 19.4,
+    "lon": 98.4,
+    "photos": [
+      {
+        "id": "pai-dc88ca2f",
+        "width": 1600,
+        "height": 1496,
+        "taken": "2025-06-20T16:42:03.118",
+        "alt": "Layers of misty green hills"
+      },
+      {
+        "id": "pai-a65f26f7",
+        "width": 1031,
+        "height": 1600,
+        "taken": "2025-06-21T11:41:16.912",
+        "alt": "A bamboo walkway zigzagging over bright green rice fields"
+      },
+      {
+        "id": "pai-a5d2b870",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-06-21T17:08:16.681",
+        "alt": "A bamboo suspension bridge over a muddy river"
+      }
+    ]
+  },
+  {
+    "name": "Mae Hong Son",
+    "region": "Thailand",
+    "lat": 19.6,
+    "lon": 97.9,
+    "photos": [
+      {
+        "id": "near-mae-hong-son-3f4182d7",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-06-24T14:57:57.207",
+        "alt": "Flooded rice terraces reflecting the sky"
+      }
+    ]
+  },
+  {
+    "name": "Chiang Mai",
+    "region": "Thailand",
+    "lat": 18.8,
+    "lon": 99,
+    "photos": [
+      {
+        "id": "chiang-mai-e62574de",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2025-06-28T14:48:05.752",
+        "alt": "Two baby goats around a wooden bench under palm trees"
+      }
+    ]
+  },
+  {
+    "name": "Fang",
+    "region": "Thailand",
+    "lat": 19.9,
+    "lon": 99.2,
+    "photos": [
+      {
+        "id": "fang-7e9971b3",
+        "width": 1600,
+        "height": 1376,
+        "taken": "2025-06-30T19:10:38.056",
+        "alt": "An orange sunset over rice fields and mountains"
+      }
+    ]
+  },
+  {
+    "name": "Yellowstone National Park",
+    "region": "Wyoming",
+    "lat": 44.9,
+    "lon": -110.7,
+    "photos": [
+      {
+        "id": "yellowstone-national-park-bf18ba27",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2025-08-17T15:06:21.933",
+        "alt": "A wide golden marsh with mountains in the distance"
+      }
+    ]
+  },
+  {
+    "name": "Ohrid",
+    "region": "North Macedonia",
+    "lat": 41.1,
+    "lon": 20.8,
+    "photos": [
+      {
+        "id": "ohrid-f408b311",
+        "width": 1200,
+        "height": 1600,
+        "taken": "2026-09-01T19:22:20.945",
+        "alt": "A wooden walkway along a cliff above a lake at sunset"
+      },
+      {
+        "id": "ohrid-b9f59704",
+        "width": 1600,
+        "height": 1200,
+        "taken": "2026-09-01T19:40:59.301",
+        "alt": "A small stone church lit up at dusk above Lake Ohrid"
+      }
+    ]
+  },
+  {
+    "name": "Vancouver",
+    "region": "British Columbia",
+    "lat": 49.3,
+    "lon": -123.1,
+    "photos": [
+      {
+        "id": "vancouver-daa0ca75",
+        "width": 720,
+        "height": 1280,
+        "video": true,
+        "taken": "2026-09-11T17:06:50",
+        "alt": "The city and mountains across the water on a gray day"
+      }
+    ]
+  },
+  {
+    "name": "Bend",
+    "region": "Oregon",
+    "lat": 44,
+    "lon": -121.3,
+    "photos": [
+      {
+        "id": "bend-e90d378c",
+        "width": 833,
+        "height": 1600,
+        "taken": "2026-12-23T14:53:30.853",
+        "alt": "A mirror selfie in a Santa hat and red goggles"
+      }
+    ]
+  }
+]

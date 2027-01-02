@@ -1,21 +1,26 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import ProfileCard from "../components/ProfileCard";
-import TechnologiesSidebar from "../components/TechnologiesSidebar";
-import ProjectPost from "../components/ProjectPost";
-import { projectsByMostRecent, githubStats } from "../data/portfolioData";
-import { fetchGitHubStats } from "../utils/githubApi";
-import type { GitHubStats } from "../types";
+import { lazy, Suspense } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import LaunchScene from "../components/launch/LaunchScene";
+import ProjectWorld from "../components/launch/ProjectWorld";
+import { projectsByMostRecent } from "../data/portfolioData";
+import { projectSlug } from "../utils/projects";
 
+const Places = lazy(() => import("../components/places/Places"));
+
+/**
+ * These addresses share one scene: "/" starts at the rocket, /projects at the trail
+ * behind it, /projects/:projectName opens that project's bubble, and /places opens the
+ * globe out of the crew photo.
+ */
 export default function Home() {
-  const [stats, setStats] = useState<GitHubStats>(githubStats);
-
-  useEffect(() => {
-    // Fetch real GitHub stats on mount
-    fetchGitHubStats().then((data) => {
-      setStats(data);
-    });
-  }, []);
+  const { projectName } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const project = projectsByMostRecent.find(
+    (item) => projectSlug(item) === projectName,
+  );
+  const isExploring = location.pathname.startsWith("/places");
 
   return (
     <motion.div
@@ -23,50 +28,29 @@ export default function Home() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="max-w-[1400px] mx-auto px-4 py-6"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left Sidebar */}
-        <motion.aside
-          initial={{ x: -300, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: -300, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="lg:col-span-2"
-        >
-          <div className="sticky top-[68px]">
-            <ProfileCard stats={stats} />
-          </div>
-        </motion.aside>
-
-        {/* Main Feed */}
-        <motion.main
-          initial={{ scale: 0.95, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.95, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="lg:col-span-7"
-        >
-          <div className="space-y-4">
-            {projectsByMostRecent.map((project) => (
-              <ProjectPost key={project.id} project={project} />
-            ))}
-          </div>
-        </motion.main>
-
-        {/* Right Sidebar */}
-        <motion.aside
-          initial={{ x: 300, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 300, opacity: 0 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="lg:col-span-3"
-        >
-          <div className="sticky top-[68px]">
-            <TechnologiesSidebar />
-          </div>
-        </motion.aside>
-      </div>
+      <LaunchScene
+        openProject={project}
+        trailVisit={location.pathname === "/projects" ? location.key : undefined}
+        isCovered={Boolean(project) || isExploring}
+        onPastTop={() => navigate("/places")}
+      />
+      <AnimatePresence>
+        {project && (
+          <ProjectWorld
+            key={project.id}
+            project={project}
+            onClose={() => navigate("/")}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {isExploring && (
+          <Suspense key="places">
+            <Places />
+          </Suspense>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
