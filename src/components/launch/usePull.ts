@@ -3,7 +3,9 @@ import { clamp } from "./geometry";
 
 /** How far to scroll, or drag a finger, past the top of the page. */
 const WHEEL = 460;
-const DRAG = 170;
+const DRAG = 130;
+/** A drag that starts within this much of the top can run on into a pull. */
+const NEAR_TOP = 120;
 
 interface PullOptions {
   /** Off while something else is open on top of the page. */
@@ -23,14 +25,21 @@ export function usePull({ isOn, ...events }: PullOptions) {
   const onStart = useEffectEvent(events.onStart);
   const onFull = useEffectEvent(events.onFull);
 
+  // Otherwise the page would bounce, and a phone would reload it. That holds while the globe is opening too.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.overscrollBehaviorY = "none";
+    return () => {
+      root.style.overscrollBehaviorY = "";
+    };
+  }, []);
+
   useEffect(() => {
     if (!isOn) {
       // Stays full until whatever it opened has covered it.
       const timer = setTimeout(() => onPull(0), 900);
       return () => clearTimeout(timer);
     }
-    const root = document.documentElement;
-    root.style.overscrollBehaviorY = "none";
     let goal = 0;
     let shown = 0;
     let frame = 0;
@@ -39,7 +48,7 @@ export function usePull({ isOn, ...events }: PullOptions) {
     let fingerFrom: number | null = null;
 
     const show = (now: number) => {
-      const beats = Math.min(4, (now - lastFrame) / 16.7);
+      const beats = clamp((now - lastFrame) / 16.7, 0, 4);
       lastFrame = now;
       if (fingerFrom === null && now - lastPush > 380) goal = Math.max(0, goal - 0.035 * beats);
       shown += (goal - shown) * (1 - Math.pow(0.8, beats));
@@ -94,16 +103,22 @@ export function usePull({ isOn, ...events }: PullOptions) {
       if (isNewScroll) pullTo(goal + power / WHEEL);
     };
 
-    const onTouchStart = (event: TouchEvent) => {
-      fingerFrom = window.scrollY <= 0 && event.touches.length === 1 ? event.touches[0].clientY : null;
+    let canPull = false;
+    const onTouchStart = () => {
+      canPull = window.scrollY < NEAR_TOP;
+      fingerFrom = null;
     };
     const onTouchMove = (event: TouchEvent) => {
-      if (fingerFrom === null) return;
-      const pulled = event.touches[0].clientY - fingerFrom;
-      if (event.touches.length > 1 || (pulled <= 0 && !goal)) {
+      if (!canPull) return;
+      if (event.touches.length > 1 || window.scrollY > 0) {
         fingerFrom = null;
         return;
       }
+      // Counts from wherever the page ran out.
+      const finger = event.touches[0].clientY;
+      fingerFrom ??= finger;
+      const pulled = finger - fingerFrom;
+      if (pulled <= 0 && !goal) return;
       if (event.cancelable) event.preventDefault();
       pullTo((pulled - 12) / DRAG);
     };
@@ -112,13 +127,13 @@ export function usePull({ isOn, ...events }: PullOptions) {
       lastPush = 0;
     };
 
-    // Only listens this closely at the top, so scrolling everywhere else stays smooth.
+    // Only listens this closely near the top, so scrolling everywhere else stays smooth.
     let isListening = false;
     const onScroll = () => {
-      const isAtTop = window.scrollY <= 0;
-      if (isAtTop === isListening) return;
-      isListening = isAtTop;
-      if (isAtTop) window.addEventListener("touchmove", onTouchMove, { passive: false });
+      const isNear = window.scrollY < NEAR_TOP;
+      if (isNear === isListening) return;
+      isListening = isNear;
+      if (isNear) window.addEventListener("touchmove", onTouchMove, { passive: false });
       else window.removeEventListener("touchmove", onTouchMove);
     };
     onScroll();
@@ -129,7 +144,6 @@ export function usePull({ isOn, ...events }: PullOptions) {
     window.addEventListener("touchcancel", onTouchEnd, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
-      root.style.overscrollBehaviorY = "";
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", onCoast);
       window.removeEventListener("wheel", onWheel);

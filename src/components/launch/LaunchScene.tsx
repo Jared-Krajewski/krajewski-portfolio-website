@@ -143,7 +143,7 @@ export default function LaunchScene({ openProject, trailVisit, isCovered, onPast
     );
     const findPerch = () => {
       berth.style.top = "";
-      const cruise = parseFloat(getComputedStyle(berth).top);
+      const cruise = parseFloat(getComputedStyle(berth).top) || window.innerHeight * 0.6;
       const screen = cruise / 0.6;
       const dock = screen / 2 + 313 * towerScale;
       perch.current = { cruise, dock: Math.max(cruise, Math.min(screen - 150, dock)) };
@@ -160,7 +160,8 @@ export default function LaunchScene({ openProject, trailVisit, isCovered, onPast
     let arrival = startedLower.current || hasArrived.current ? 0 : 420;
 
     const tick = (now: number) => {
-      const beats = Math.min(4, (now - lastTime) / 16.7);
+      // A busy browser can hand over a time from before this started.
+      const beats = clamp((now - lastTime) / 16.7, 0, 4);
       const scroll = window.scrollY;
       // It lifts off in the middle of the screen, then drifts up to where it rides the trail.
       const { cruise, dock: docked } = perch.current;
@@ -494,7 +495,7 @@ export default function LaunchScene({ openProject, trailVisit, isCovered, onPast
                 } motion-safe:pointer-events-none motion-safe:group-data-[out]:pointer-events-auto`}
                 style={{ top: y, ...edge, maxWidth: compact ? undefined : Math.min(400, onLeft ? width * 0.3 : width - trailX(y) - gap - 20) }}
               >
-                <span data-bubble={projectSlug(project)} className="block h-[62px] w-[62px] shrink-0 md:h-[84px] md:w-[84px]">
+                <span data-bubble={projectSlug(project)} className="block h-[62px] w-[62px] shrink-0 will-change-transform md:h-[84px] md:w-[84px]">
                   <img
                     src={project.logo}
                     alt=""

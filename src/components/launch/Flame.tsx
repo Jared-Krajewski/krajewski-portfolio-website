@@ -59,7 +59,7 @@ export default function Flame({ still, power, room }: FlameProps) {
         const age = (ember.start + seconds * 1.1) % 1;
         const size = width * (0.95 - age * 0.35) * 2.3;
         context.globalAlpha = smoothstep(0, 0.25, age) * (1 - smoothstep(0.45, 1, age)) * 0.9;
-        if (context.globalAlpha < 0.02 || !sprites.complete) continue;
+        if (context.globalAlpha < 0.02 || !sprites.naturalWidth) continue;
         context.drawImage(sprites, ember.sprite * SPRITE, HOT_ROW * SPRITE, SPRITE, SPRITE, ember.lane * width * 0.55 - size / 2, reach * (0.5 + age * 0.62) - size / 2, size, size);
       }
       context.globalAlpha = 1;

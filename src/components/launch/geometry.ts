@@ -52,7 +52,7 @@ export function getGeometry(width: number, projectCount: number): Geometry {
   const step = compact ? 108 : 168;
   const ground = first + step * (projectCount - 1) + (compact ? 560 : 780);
   const length = ground - nozzle;
-  const padX = width * (compact ? 0.5 : 0.56);
+  const padX = width * (compact ? 0.74 : 0.56);
   const topX = width * (compact ? 0.85 : 0.67);
   // Small enough that the whole tower fits on screen with the rocket standing beside it.
   const towerScale = compact ? 0.5 : 0.72;
